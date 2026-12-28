@@ -1,0 +1,51 @@
+{
+  "model": "gb",
+  "label": "Gradient Boosting",
+  "method": "permutation (share of total)",
+  "features": [
+    {
+      "name": "pm25",
+      "importance": 0.9113
+    },
+    {
+      "name": "nox",
+      "importance": 0.026
+    },
+    {
+      "name": "o3",
+      "importance": 0.0172
+    },
+    {
+      "name": "no2",
+      "importance": 0.0121
+    },
+    {
+      "name": "so2",
+      "importance": 0.0075
+    },
+    {
+      "name": "no",
+      "importance": 0.0074
+    },
+    {
+      "name": "humidity",
+      "importance": 0.0061
+    },
+    {
+      "name": "nh3",
+      "importance": 0.0048
+    },
+    {
+      "name": "pm10",
+      "importance": 0.0034
+    },
+    {
+      "name": "wind_speed",
+      "importance": 0.0025
+    },
+    {
+      "name": "co",
+      "importance": 0.0017
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Extra packages for the hyperparameter tuning comparison (python -m tuning.run_tuning).
+# Not needed to run the web app.
+-r requirements.txt
+optuna>=4,<5        # Bayesian optimisation (TPE sampler)
+openpyxl>=3.1       # writes the shareable Excel comparison table
+matplotlib>=3.8     # charts
+psutil>=5.9         # memory-use logging

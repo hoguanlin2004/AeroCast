@@ -1,0 +1,621 @@
+{
+ "generated": "2026-12-02T08:30:29Z",
+ "summary": {
+  "random_tests": 60,
+  "clear_rate": 0.083,
+  "possible_rate": 0.067,
+  "interval_alone_rate": 0.45,
+  "lockdowns_clear": 4,
+  "lockdowns": 6
+ },
+ "lockdowns": [
+  {
+   "label": "Paris, COVID-19 lockdown",
+   "verdict": "clear",
+   "pct": -0.388,
+   "ci_pct": [
+    -0.498,
+    -0.359
+   ],
+   "p_value": 0.048,
+   "oob_r2": 0.53
+  },
+  {
+   "label": "Delhi, COVID-19 lockdown",
+   "verdict": "clear",
+   "pct": -0.531,
+   "ci_pct": [
+    -0.591,
+    -0.5
+   ],
+   "p_value": 0.048,
+   "oob_r2": 0.727
+  },
+  {
+   "label": "Madrid, COVID-19 lockdown",
+   "verdict": "clear",
+   "pct": -0.613,
+   "ci_pct": [
+    -0.713,
+    -0.528
+   ],
+   "p_value": 0.048,
+   "oob_r2": 0.735
+  },
+  {
+   "label": "London, COVID-19 lockdown",
+   "verdict": "none",
+   "pct": -0.182,
+   "ci_pct": [
+    -0.321,
+    -0.051
+   ],
+   "p_value": 0.286,
+   "oob_r2": 0.653
+  },
+  {
+   "label": "Milan, COVID-19 lockdown",
+   "verdict": "possible",
+   "pct": -0.332,
+   "ci_pct": [
+    -0.41,
+    -0.28
+   ],
+   "p_value": 0.095,
+   "oob_r2": 0.667
+  },
+  {
+   "label": "Wuhan, COVID-19 lockdown",
+   "verdict": "clear",
+   "pct": -0.62,
+   "ci_pct": [
+    -0.667,
+    -0.589
+   ],
+   "p_value": 0.048,
+   "oob_r2": 0.525
+  }
+ ],
+ "random_tests": [
+  {
+   "city": "KR|Suwon",
+   "start": "2025-08-28",
+   "days": 30,
+   "verdict": "none",
+   "pct": 0.056,
+   "p_value": 0.714,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "RO|Pite\u015fti",
+   "start": "2024-10-28",
+   "days": 30,
+   "verdict": "none",
+   "pct": 0.058,
+   "p_value": 1.0,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CN|Jinan",
+   "start": "2025-04-20",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.106,
+   "p_value": 0.429,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "CN|Xiamen",
+   "start": "2024-01-10",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.053,
+   "p_value": 0.857,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CN|Chengdu",
+   "start": "2025-07-20",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.159,
+   "p_value": 0.19,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "TR|Konya",
+   "start": "2024-03-04",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.034,
+   "p_value": 0.857,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "IN|Mysore",
+   "start": "2023-04-03",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.387,
+   "p_value": 0.238,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "TR|Adapazar\u0131",
+   "start": "2023-03-02",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.083,
+   "p_value": 0.667,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "DE|Mainz",
+   "start": "2025-08-28",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.109,
+   "p_value": 0.571,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "CN|Fushun",
+   "start": "2024-08-13",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.027,
+   "p_value": 0.667,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "RO|R\u00e2mnicu V\u00e2lcea",
+   "start": "2023-02-20",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.434,
+   "p_value": 0.571,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "CH|Z\u00fcrich",
+   "start": "2024-07-24",
+   "days": 30,
+   "verdict": "clear",
+   "pct": -0.229,
+   "p_value": 0.048,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "JP|Nagasaki",
+   "start": "2024-03-05",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.048,
+   "p_value": 0.81,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "DE|Freiburg",
+   "start": "2024-08-07",
+   "days": 60,
+   "verdict": "possible",
+   "pct": -0.184,
+   "p_value": 0.095,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "FR|Saint-\u00c9tienne",
+   "start": "2023-04-16",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.122,
+   "p_value": 0.381,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "GB|Bristol",
+   "start": "2024-01-17",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.003,
+   "p_value": 1.0,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CN|Fuzhou",
+   "start": "2024-07-31",
+   "days": 30,
+   "verdict": "none",
+   "pct": 0.178,
+   "p_value": 0.524,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "GE|Tbilisi",
+   "start": "2024-05-23",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.022,
+   "p_value": 0.905,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "TR|Bal\u0131kesir",
+   "start": "2025-03-06",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.093,
+   "p_value": 0.81,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "US|Houston",
+   "start": "2024-08-22",
+   "days": 60,
+   "verdict": "possible",
+   "pct": -0.185,
+   "p_value": 0.143,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "NZ|Auckland",
+   "start": "2023-11-03",
+   "days": 30,
+   "verdict": "none",
+   "pct": 0.144,
+   "p_value": 0.667,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "FR|Rouen",
+   "start": "2024-12-16",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.049,
+   "p_value": 0.81,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CN|Qinhuangdao",
+   "start": "2024-08-11",
+   "days": 60,
+   "verdict": "possible",
+   "pct": -0.274,
+   "p_value": 0.095,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "TW|Taoyuan City",
+   "start": "2023-10-22",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.091,
+   "p_value": 0.238,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "CN|Jinan",
+   "start": "2023-05-01",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.125,
+   "p_value": 0.429,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "ES|Valencia",
+   "start": "2025-08-13",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.058,
+   "p_value": 0.762,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "TH|Rayong",
+   "start": "2023-02-10",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.009,
+   "p_value": 0.952,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CN|Nanjing",
+   "start": "2025-02-21",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.072,
+   "p_value": 0.571,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "KR|Gwangju",
+   "start": "2023-12-15",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.087,
+   "p_value": 0.238,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "NL|Eindhoven",
+   "start": "2024-08-31",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.063,
+   "p_value": 0.667,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "US|Chicago",
+   "start": "2023-03-12",
+   "days": 30,
+   "verdict": "clear",
+   "pct": 0.331,
+   "p_value": 0.048,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "IT|Parma",
+   "start": "2024-04-30",
+   "days": 90,
+   "verdict": "possible",
+   "pct": -0.164,
+   "p_value": 0.095,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "CN|Guiyang",
+   "start": "2023-03-04",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.025,
+   "p_value": 0.857,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "KR|Cheongju-si",
+   "start": "2024-10-24",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.018,
+   "p_value": 0.857,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "TW|Tainan",
+   "start": "2023-10-19",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.038,
+   "p_value": 0.619,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "RO|Bra\u015fov",
+   "start": "2025-06-27",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.37,
+   "p_value": 0.19,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "NL|Amsterdam",
+   "start": "2023-01-24",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.006,
+   "p_value": 0.905,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "NL|Rotterdam",
+   "start": "2023-06-22",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.0,
+   "p_value": 1.0,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "DE|D\u00fcsseldorf",
+   "start": "2024-05-20",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.042,
+   "p_value": 0.667,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "HU|Szeged",
+   "start": "2025-02-25",
+   "days": 60,
+   "verdict": "none",
+   "pct": 0.11,
+   "p_value": 0.429,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "DK|Copenhagen",
+   "start": "2025-01-26",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.065,
+   "p_value": 0.714,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CN|Qingdao",
+   "start": "2023-06-20",
+   "days": 60,
+   "verdict": "none",
+   "pct": 0.078,
+   "p_value": 0.476,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "RS|Novi Sad",
+   "start": "2024-07-16",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.03,
+   "p_value": 0.762,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "ES|Donostia / San Sebasti\u00e1n",
+   "start": "2025-04-18",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.093,
+   "p_value": 0.667,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "JP|Gifu-shi",
+   "start": "2024-12-24",
+   "days": 60,
+   "verdict": "clear",
+   "pct": -0.168,
+   "p_value": 0.048,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "NO|Oslo",
+   "start": "2024-11-30",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.133,
+   "p_value": 0.476,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "IN|Delhi",
+   "start": "2023-06-04",
+   "days": 30,
+   "verdict": "none",
+   "pct": 0.027,
+   "p_value": 0.905,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "FR|Orl\u00e9ans",
+   "start": "2023-06-04",
+   "days": 30,
+   "verdict": "clear",
+   "pct": 0.328,
+   "p_value": 0.048,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "IN|Gh\u0101zi\u0101b\u0101d",
+   "start": "2023-01-13",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.082,
+   "p_value": 0.857,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "FR|Strasbourg",
+   "start": "2023-09-27",
+   "days": 60,
+   "verdict": "none",
+   "pct": 0.062,
+   "p_value": 0.667,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "AT|Linz",
+   "start": "2023-05-30",
+   "days": 60,
+   "verdict": "clear",
+   "pct": 0.254,
+   "p_value": 0.048,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "PL|Kielce",
+   "start": "2024-09-16",
+   "days": 90,
+   "verdict": "none",
+   "pct": 0.047,
+   "p_value": 0.857,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CN|Beijing",
+   "start": "2024-04-12",
+   "days": 90,
+   "verdict": "none",
+   "pct": -0.033,
+   "p_value": 0.81,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "RO|Gala\u0163i",
+   "start": "2024-02-12",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.146,
+   "p_value": 0.333,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "RO|Oradea",
+   "start": "2023-04-17",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.083,
+   "p_value": 0.857,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "RS|Ni\u0161",
+   "start": "2023-03-05",
+   "days": 30,
+   "verdict": "none",
+   "pct": 0.181,
+   "p_value": 0.333,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "CN|Hangzhou",
+   "start": "2023-08-02",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.136,
+   "p_value": 0.381,
+   "interval_excludes_zero": true
+  },
+  {
+   "city": "FR|Caen",
+   "start": "2023-04-23",
+   "days": 60,
+   "verdict": "none",
+   "pct": -0.061,
+   "p_value": 0.524,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "CL|Temuco",
+   "start": "2023-04-15",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.047,
+   "p_value": 0.857,
+   "interval_excludes_zero": false
+  },
+  {
+   "city": "ES|Sevilla",
+   "start": "2024-07-03",
+   "days": 30,
+   "verdict": "none",
+   "pct": -0.033,
+   "p_value": 0.619,
+   "interval_excludes_zero": false
+  }
+ ]
+}

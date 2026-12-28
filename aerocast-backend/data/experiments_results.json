@@ -1,0 +1,555 @@
+{
+  "baseline": {
+    "Linear Regression": {
+      "mae": 11.192,
+      "mse": 236.507,
+      "rmse": 15.379,
+      "r2": 0.8725,
+      "fit_seconds": 0.1
+    },
+    "Decision Tree": {
+      "mae": 6.53,
+      "mse": 146.29,
+      "rmse": 12.095,
+      "r2": 0.9211,
+      "fit_seconds": 2.1
+    },
+    "Random Forest": {
+      "mae": 5.956,
+      "mse": 118.596,
+      "rmse": 10.89,
+      "r2": 0.936,
+      "fit_seconds": 16.2
+    },
+    "random_forest_size_mb": 85.8
+  },
+  "tuning": {
+    "method": "GridSearchCV, 3-fold, MAE, 80,000-row sample of the training split",
+    "stage1": [
+      {
+        "n_estimators": 200,
+        "max_depth": 18,
+        "cv_mae": 6.2604,
+        "cv_mae_std": 0.0307,
+        "fit_seconds": 5.6719
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 18,
+        "cv_mae": 6.2731,
+        "cv_mae_std": 0.0338,
+        "fit_seconds": 2.8535
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 14,
+        "cv_mae": 6.2901,
+        "cv_mae_std": 0.0297,
+        "fit_seconds": 4.9857
+      },
+      {
+        "n_estimators": 50,
+        "max_depth": 18,
+        "cv_mae": 6.2986,
+        "cv_mae_std": 0.0426,
+        "fit_seconds": 1.6159
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 14,
+        "cv_mae": 6.3,
+        "cv_mae_std": 0.0312,
+        "fit_seconds": 2.8026
+      },
+      {
+        "n_estimators": 50,
+        "max_depth": 14,
+        "cv_mae": 6.3202,
+        "cv_mae_std": 0.0376,
+        "fit_seconds": 1.4854
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "cv_mae": 6.3701,
+        "cv_mae_std": 0.0277,
+        "fit_seconds": 4.4367
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "cv_mae": 6.3775,
+        "cv_mae_std": 0.0281,
+        "fit_seconds": 2.3363
+      },
+      {
+        "n_estimators": 50,
+        "max_depth": 12,
+        "cv_mae": 6.3904,
+        "cv_mae_std": 0.0314,
+        "fit_seconds": 1.4181
+      },
+      {
+        "n_estimators": 50,
+        "max_depth": 8,
+        "cv_mae": 7.1442,
+        "cv_mae_std": 0.0113,
+        "fit_seconds": 0.9404
+      },
+      {
+        "n_estimators": 200,
+        "max_depth": 8,
+        "cv_mae": 7.1448,
+        "cv_mae_std": 0.0125,
+        "fit_seconds": 3.1406
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 8,
+        "cv_mae": 7.1471,
+        "cv_mae_std": 0.0095,
+        "fit_seconds": 2.6728
+      }
+    ],
+    "stage2": [
+      {
+        "min_samples_leaf": 3,
+        "cv_mae": 6.2604,
+        "cv_mae_std": 0.0307
+      },
+      {
+        "min_samples_leaf": 5,
+        "cv_mae": 6.2819,
+        "cv_mae_std": 0.0277
+      },
+      {
+        "min_samples_leaf": 1,
+        "cv_mae": 6.3011,
+        "cv_mae_std": 0.0388
+      },
+      {
+        "min_samples_leaf": 10,
+        "cv_mae": 6.3619,
+        "cv_mae_std": 0.0213
+      }
+    ],
+    "best_params": {
+      "n_estimators": 200,
+      "max_depth": 18,
+      "min_samples_leaf": 3
+    },
+    "compact_params": {
+      "n_estimators": 50,
+      "max_depth": 14,
+      "min_samples_leaf": 3
+    },
+    "test": {
+      "cv_best": {
+        "params": {
+          "n_estimators": 200,
+          "max_depth": 18,
+          "min_samples_leaf": 3
+        },
+        "mae": 5.853,
+        "mse": 116.408,
+        "rmse": 10.789,
+        "r2": 0.9372,
+        "fit_seconds": 39.7,
+        "size_mb": 423.5
+      },
+      "compact": {
+        "params": {
+          "n_estimators": 50,
+          "max_depth": 14,
+          "min_samples_leaf": 3
+        },
+        "mae": 5.971,
+        "mse": 119.215,
+        "rmse": 10.919,
+        "r2": 0.9357,
+        "fit_seconds": 9.0,
+        "size_mb": 42.7
+      }
+    }
+  },
+  "scaling": {
+    "rows": [
+      {
+        "dataset version": "capped-only",
+        "model": "Linear Regression",
+        "mae": 11.192,
+        "mse": 236.507,
+        "rmse": 15.379,
+        "r2": 0.8725
+      },
+      {
+        "dataset version": "capped-only",
+        "model": "Decision Tree",
+        "mae": 6.53,
+        "mse": 146.29,
+        "rmse": 12.095,
+        "r2": 0.9211
+      },
+      {
+        "dataset version": "capped-only",
+        "model": "Random Forest",
+        "mae": 5.956,
+        "mse": 118.596,
+        "rmse": 10.89,
+        "r2": 0.936
+      },
+      {
+        "dataset version": "standardised",
+        "model": "Linear Regression",
+        "mae": 11.192,
+        "mse": 236.507,
+        "rmse": 15.379,
+        "r2": 0.8725
+      },
+      {
+        "dataset version": "standardised",
+        "model": "Decision Tree",
+        "mae": 6.528,
+        "mse": 146.177,
+        "rmse": 12.09,
+        "r2": 0.9212
+      },
+      {
+        "dataset version": "standardised",
+        "model": "Random Forest",
+        "mae": 5.956,
+        "mse": 118.595,
+        "rmse": 10.89,
+        "r2": 0.936
+      },
+      {
+        "dataset version": "normalised",
+        "model": "Linear Regression",
+        "mae": 11.192,
+        "mse": 236.507,
+        "rmse": 15.379,
+        "r2": 0.8725
+      },
+      {
+        "dataset version": "normalised",
+        "model": "Decision Tree",
+        "mae": 6.53,
+        "mse": 146.221,
+        "rmse": 12.092,
+        "r2": 0.9211
+      },
+      {
+        "dataset version": "normalised",
+        "model": "Random Forest",
+        "mae": 5.956,
+        "mse": 118.598,
+        "rmse": 10.89,
+        "r2": 0.936
+      }
+    ],
+    "max_mae_spread": 0.002000000000000668,
+    "max_r2_spread": 9.999999999998899e-05
+  },
+  "imbalance": {
+    "spearman_size_vs_mae": 0.188,
+    "spearman_size_vs_mae_pct": 0.16,
+    "largest_over_smallest": 2.8,
+    "per_country": [
+      {
+        "country": "United States",
+        "test_rows": 5620,
+        "mae": 1.618,
+        "mean_aqi": 50.905,
+        "mae_pct_of_mean_aqi": 3.179,
+        "dataset_rows": 28080
+      },
+      {
+        "country": "Japan",
+        "test_rows": 4530,
+        "mae": 2.015,
+        "mean_aqi": 51.372,
+        "mae_pct_of_mean_aqi": 3.922,
+        "dataset_rows": 22752
+      },
+      {
+        "country": "China",
+        "test_rows": 4461,
+        "mae": 20.02,
+        "mean_aqi": 81.5,
+        "mae_pct_of_mean_aqi": 24.565,
+        "dataset_rows": 22032
+      },
+      {
+        "country": "India",
+        "test_rows": 4164,
+        "mae": 9.57,
+        "mean_aqi": 103.64,
+        "mae_pct_of_mean_aqi": 9.234,
+        "dataset_rows": 20592
+      },
+      {
+        "country": "Philippines",
+        "test_rows": 4129,
+        "mae": 0.92,
+        "mean_aqi": 61.783,
+        "mae_pct_of_mean_aqi": 1.489,
+        "dataset_rows": 20448
+      },
+      {
+        "country": "Egypt",
+        "test_rows": 3017,
+        "mae": 1.578,
+        "mean_aqi": 121.464,
+        "mae_pct_of_mean_aqi": 1.299,
+        "dataset_rows": 15264
+      },
+      {
+        "country": "Indonesia",
+        "test_rows": 2734,
+        "mae": 12.145,
+        "mean_aqi": 85.782,
+        "mae_pct_of_mean_aqi": 14.158,
+        "dataset_rows": 13536
+      },
+      {
+        "country": "Mexico",
+        "test_rows": 2592,
+        "mae": 2.438,
+        "mean_aqi": 87.177,
+        "mae_pct_of_mean_aqi": 2.797,
+        "dataset_rows": 12672
+      },
+      {
+        "country": "South Korea",
+        "test_rows": 2595,
+        "mae": 12.453,
+        "mean_aqi": 78.679,
+        "mae_pct_of_mean_aqi": 15.828,
+        "dataset_rows": 12672
+      },
+      {
+        "country": "Brazil",
+        "test_rows": 2498,
+        "mae": 2.705,
+        "mean_aqi": 73.485,
+        "mae_pct_of_mean_aqi": 3.68,
+        "dataset_rows": 12528
+      },
+      {
+        "country": "Russia",
+        "test_rows": 2410,
+        "mae": 2.279,
+        "mean_aqi": 77.449,
+        "mae_pct_of_mean_aqi": 2.942,
+        "dataset_rows": 12096
+      },
+      {
+        "country": "France",
+        "test_rows": 2330,
+        "mae": 11.442,
+        "mean_aqi": 59.124,
+        "mae_pct_of_mean_aqi": 19.353,
+        "dataset_rows": 11664
+      },
+      {
+        "country": "Pakistan",
+        "test_rows": 2252,
+        "mae": 5.251,
+        "mean_aqi": 154.623,
+        "mae_pct_of_mean_aqi": 3.396,
+        "dataset_rows": 11376
+      },
+      {
+        "country": "Vietnam",
+        "test_rows": 2146,
+        "mae": 0.523,
+        "mean_aqi": 81.987,
+        "mae_pct_of_mean_aqi": 0.638,
+        "dataset_rows": 10944
+      },
+      {
+        "country": "Bangladesh",
+        "test_rows": 2194,
+        "mae": 6.285,
+        "mean_aqi": 147.031,
+        "mae_pct_of_mean_aqi": 4.274,
+        "dataset_rows": 10944
+      },
+      {
+        "country": "South Africa",
+        "test_rows": 2123,
+        "mae": 12.155,
+        "mean_aqi": 67.915,
+        "mae_pct_of_mean_aqi": 17.897,
+        "dataset_rows": 10800
+      },
+      {
+        "country": "Saudi Arabia",
+        "test_rows": 2100,
+        "mae": 12.406,
+        "mean_aqi": 81.737,
+        "mae_pct_of_mean_aqi": 15.178,
+        "dataset_rows": 10800
+      },
+      {
+        "country": "Turkey",
+        "test_rows": 2091,
+        "mae": 0.82,
+        "mean_aqi": 86.672,
+        "mae_pct_of_mean_aqi": 0.946,
+        "dataset_rows": 10656
+      },
+      {
+        "country": "Australia",
+        "test_rows": 2162,
+        "mae": 9.615,
+        "mean_aqi": 35.198,
+        "mae_pct_of_mean_aqi": 27.316,
+        "dataset_rows": 10512
+      },
+      {
+        "country": "Germany",
+        "test_rows": 2037,
+        "mae": 0.397,
+        "mean_aqi": 49.481,
+        "mae_pct_of_mean_aqi": 0.802,
+        "dataset_rows": 10512
+      },
+      {
+        "country": "United Kingdom",
+        "test_rows": 2130,
+        "mae": 0.435,
+        "mean_aqi": 57.816,
+        "mae_pct_of_mean_aqi": 0.752,
+        "dataset_rows": 10512
+      },
+      {
+        "country": "Nigeria",
+        "test_rows": 2057,
+        "mae": 8.433,
+        "mean_aqi": 116.144,
+        "mae_pct_of_mean_aqi": 7.26,
+        "dataset_rows": 10368
+      },
+      {
+        "country": "Ethiopia",
+        "test_rows": 2092,
+        "mae": 3.381,
+        "mean_aqi": 81.994,
+        "mae_pct_of_mean_aqi": 4.124,
+        "dataset_rows": 10224
+      },
+      {
+        "country": "Thailand",
+        "test_rows": 1920,
+        "mae": 0.742,
+        "mean_aqi": 82.739,
+        "mae_pct_of_mean_aqi": 0.896,
+        "dataset_rows": 9936
+      }
+    ],
+    "comparison": {
+      "baseline (random split)": {
+        "mae": 5.956,
+        "mse": 118.596,
+        "rmse": 10.89,
+        "r2": 0.936,
+        "macro_mae": 5.818,
+        "worst_country_mae": 20.02,
+        "macro_mae_pct": 7.75
+      },
+      "sample weights": {
+        "mae": 5.986,
+        "mse": 121.749,
+        "rmse": 11.034,
+        "r2": 0.9343,
+        "macro_mae": 5.72,
+        "worst_country_mae": 22.037,
+        "macro_mae_pct": 7.67
+      },
+      "stratified split": {
+        "mae": 5.957,
+        "mse": 118.316,
+        "rmse": 10.877,
+        "r2": 0.9358,
+        "macro_mae": 5.855,
+        "worst_country_mae": 19.791,
+        "macro_mae_pct": 7.75
+      }
+    }
+  },
+  "grouped_cv": {
+    "folds": [
+      {
+        "fold": 1,
+        "held_out_countries": "Australia, Ethiopia, Russia, South Africa, South Korea, United States",
+        "mae": 6.777,
+        "mse": 124.286,
+        "rmse": 11.148,
+        "r2": 0.8753
+      },
+      {
+        "fold": 2,
+        "held_out_countries": "Germany, Indonesia, Japan, Mexico, Pakistan, Saudi Arabia",
+        "mae": 6.706,
+        "mse": 144.406,
+        "rmse": 12.017,
+        "r2": 0.9254
+      },
+      {
+        "fold": 3,
+        "held_out_countries": "Brazil, China, Egypt, Nigeria, Turkey, Vietnam",
+        "mae": 11.183,
+        "mse": 393.086,
+        "rmse": 19.826,
+        "r2": 0.7875
+      },
+      {
+        "fold": 4,
+        "held_out_countries": "Bangladesh, France, India, Philippines, Thailand, United Kingdom",
+        "mae": 7.285,
+        "mse": 166.916,
+        "rmse": 12.92,
+        "r2": 0.9224
+      }
+    ],
+    "mean_mae": 7.988,
+    "mean_r2": 0.8777,
+    "random_split_mae": 5.956,
+    "random_split_r2": 0.936
+  },
+  "background_variables": {
+    "comparison": {
+      "11 core features": {
+        "mae": 5.956,
+        "mse": 118.596,
+        "rmse": 10.89,
+        "r2": 0.936
+      },
+      "11 core + 4 background": {
+        "mae": 3.923,
+        "mse": 62.214,
+        "rmse": 7.888,
+        "r2": 0.9665
+      }
+    },
+    "importance": {
+      "pm25": 0.8923,
+      "co2_emission": 0.0319,
+      "nox": 0.0204,
+      "industry_growth": 0.0137,
+      "deforestation_rate": 0.0122,
+      "population_density": 0.0087,
+      "o3": 0.0081,
+      "no2": 0.0035,
+      "humidity": 0.0026,
+      "nh3": 0.0014,
+      "no": 0.0014,
+      "pm10": 0.0014,
+      "co": 0.0008,
+      "so2": 0.0008,
+      "wind_speed": 0.0008
+    },
+    "background_importance_total": 0.0665
+  }
+}

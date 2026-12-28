@@ -1,0 +1,166 @@
+{
+  "results": [
+    {
+      "model": "lr",
+      "label": "Linear Regression",
+      "mae": 9.47,
+      "mse": 197.86,
+      "rmse": 14.066,
+      "r2": 0.8933,
+      "category_acc": 0.8481
+    },
+    {
+      "model": "dt",
+      "label": "Decision Tree",
+      "mae": 6.531,
+      "mse": 142.5,
+      "rmse": 11.937,
+      "r2": 0.9232,
+      "category_acc": 0.923
+    },
+    {
+      "model": "rf",
+      "label": "Random Forest",
+      "mae": 5.956,
+      "mse": 118.596,
+      "rmse": 10.89,
+      "r2": 0.936,
+      "category_acc": 0.9329
+    },
+    {
+      "model": "gb",
+      "label": "Gradient Boosting",
+      "mae": 5.897,
+      "mse": 110.917,
+      "rmse": 10.532,
+      "r2": 0.9402,
+      "category_acc": 0.937
+    }
+  ],
+  "tuned_results": [
+    {
+      "model": "lr",
+      "label": "Linear Regression",
+      "mae": 9.47,
+      "mse": 197.86,
+      "rmse": 14.066,
+      "r2": 0.8933,
+      "category_acc": 0.8481
+    },
+    {
+      "model": "dt",
+      "label": "Decision Tree",
+      "mae": 6.531,
+      "mse": 142.5,
+      "rmse": 11.937,
+      "r2": 0.9232,
+      "category_acc": 0.923
+    },
+    {
+      "model": "rf",
+      "label": "Random Forest",
+      "mae": 5.919,
+      "mse": 112.775,
+      "rmse": 10.62,
+      "r2": 0.9392,
+      "category_acc": 0.9321
+    },
+    {
+      "model": "gb",
+      "label": "Gradient Boosting",
+      "mae": 5.897,
+      "mse": 110.917,
+      "rmse": 10.532,
+      "r2": 0.9402,
+      "category_acc": 0.937
+    }
+  ],
+  "selection_rule": "lowest RMSE on the test set",
+  "best_model": "gb",
+  "best_model_label": "Gradient Boosting",
+  "tuned_params": {
+    "lr": {
+      "strategy": "Random Search",
+      "degree": 2,
+      "alpha": 1.270279799421368
+    },
+    "dt": {
+      "strategy": "Grid Search",
+      "max_depth": 14,
+      "min_samples_leaf": 50
+    },
+    "rf": {
+      "strategy": "Grid Search",
+      "n_estimators": 200,
+      "max_depth": 20,
+      "max_features": 0.5,
+      "min_samples_leaf": 1
+    },
+    "gb": {
+      "strategy": "Bayesian Optimisation",
+      "learning_rate": 0.031894093847975834,
+      "max_leaf_nodes": 255,
+      "min_samples_leaf": 34,
+      "l2_regularization": 5.5453849298993125
+    }
+  },
+  "gb_params": {
+    "learning_rate": 0.031894093847975834,
+    "max_leaf_nodes": 255,
+    "min_samples_leaf": 34,
+    "l2_regularization": 5.5453849298993125
+  },
+  "rf_deployed_params": {
+    "n_estimators": 100,
+    "max_depth": 14,
+    "min_samples_leaf": 3
+  },
+  "rf_deployed_note": "The tuned Random Forest is ~1.2 GB; the website uses a compact forest (~86 MB).",
+  "feature_importance": [
+    {
+      "name": "pm25",
+      "importance": 0.9113
+    },
+    {
+      "name": "nox",
+      "importance": 0.026
+    },
+    {
+      "name": "o3",
+      "importance": 0.0172
+    },
+    {
+      "name": "no2",
+      "importance": 0.0121
+    },
+    {
+      "name": "so2",
+      "importance": 0.0075
+    },
+    {
+      "name": "no",
+      "importance": 0.0074
+    },
+    {
+      "name": "humidity",
+      "importance": 0.0061
+    },
+    {
+      "name": "nh3",
+      "importance": 0.0048
+    },
+    {
+      "name": "pm10",
+      "importance": 0.0034
+    },
+    {
+      "name": "wind_speed",
+      "importance": 0.0025
+    },
+    {
+      "name": "co",
+      "importance": 0.0017
+    }
+  ],
+  "feature_importance_method": "permutation (share of total)"
+}

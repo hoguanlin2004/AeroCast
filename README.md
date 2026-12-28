@@ -28,12 +28,14 @@ To run AeroCast, download `AeroCast.zip` from the
 project.
 
 The code shown on GitHub doesn't run by itself, and neither do the "Source code" files that GitHub
-adds to each release. Three files are over the 25 MB limit for uploads on GitHub's website, so they
-are only in `AeroCast.zip`:
+adds to each release. The large model and data files are only in `AeroCast.zip`, because GitHub's
+website limits the size of uploads:
 
-- `aerocast-backend/models/model_rf.joblib`
-- `aerocast-backend/data/global_air_quality_cleaned.csv`
-- `aerocast-backend/data/raw/global_air_quality_2014_2025.csv` (only for the notebooks and the tuning)
+- `model_rf.joblib`, `model_gb.joblib`, `forecast_rf_h1.joblib`, `forecast_rf_h2.joblib` and
+  `forecast_rf_h3.joblib` in `aerocast-backend/models/`
+- `global_air_quality_cleaned.csv` in `aerocast-backend/data/`
+- `global_air_quality_2014_2025.csv` in `aerocast-backend/data/raw/` (only for the notebooks and the
+  tuning)
 
 ## Running it on Windows
 

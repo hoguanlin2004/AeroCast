@@ -1,0 +1,681 @@
+{
+ "generated": "2026-12-02T08:12:58Z",
+ "period": [
+  "2026-01-01",
+  "2026-11-15"
+ ],
+ "split": "alternating two-week blocks of 2026 (fit on even, check on odd)",
+ "horizons": {
+  "1": {
+   "rows_fitted": 80133,
+   "rows_checked": 75234,
+   "bands": [
+    0,
+    25,
+    50,
+    75,
+    100,
+    150,
+    500.01
+   ],
+   "coverage80": 0.8166,
+   "coverage90": 0.9143,
+   "coverage80_bad_days": 0.6786,
+   "width80": 30.1,
+   "old_range": {
+    "half_width": 9.59,
+    "coverage": 0.6828,
+    "coverage_bad_days": 0.2487
+   },
+   "thresholds": {
+    "50": {
+     "base_rate": 0.3237,
+     "brier": {
+      "calibrated": 0.0896,
+      "single number (0% or 100%)": 0.1214,
+      "normal error model": 0.0928,
+      "base rate": 0.219
+     },
+     "skill_vs_base_rate": 0.591,
+     "reliability": [
+      {
+       "stated": 0.029,
+       "happened": 0.03,
+       "n": 35936
+      },
+      {
+       "stated": 0.145,
+       "happened": 0.151,
+       "n": 7405
+      },
+      {
+       "stated": 0.245,
+       "happened": 0.27,
+       "n": 4195
+      },
+      {
+       "stated": 0.347,
+       "happened": 0.375,
+       "n": 2838
+      },
+      {
+       "stated": 0.45,
+       "happened": 0.467,
+       "n": 2227
+      },
+      {
+       "stated": 0.551,
+       "happened": 0.573,
+       "n": 2259
+      },
+      {
+       "stated": 0.652,
+       "happened": 0.691,
+       "n": 2797
+      },
+      {
+       "stated": 0.755,
+       "happened": 0.792,
+       "n": 4096
+      },
+      {
+       "stated": 0.852,
+       "happened": 0.875,
+       "n": 5587
+      },
+      {
+       "stated": 0.955,
+       "happened": 0.96,
+       "n": 7894
+      }
+     ]
+    },
+    "100": {
+     "base_rate": 0.0592,
+     "brier": {
+      "calibrated": 0.023,
+      "single number (0% or 100%)": 0.0306,
+      "normal error model": 0.0237,
+      "base rate": 0.0557
+     },
+     "skill_vs_base_rate": 0.587,
+     "reliability": [
+      {
+       "stated": 0.01,
+       "happened": 0.005,
+       "n": 66536
+      },
+      {
+       "stated": 0.142,
+       "happened": 0.13,
+       "n": 2342
+      },
+      {
+       "stated": 0.245,
+       "happened": 0.221,
+       "n": 1059
+      },
+      {
+       "stated": 0.347,
+       "happened": 0.34,
+       "n": 653
+      },
+      {
+       "stated": 0.449,
+       "happened": 0.386,
+       "n": 521
+      },
+      {
+       "stated": 0.551,
+       "happened": 0.514,
+       "n": 558
+      },
+      {
+       "stated": 0.653,
+       "happened": 0.598,
+       "n": 726
+      },
+      {
+       "stated": 0.749,
+       "happened": 0.737,
+       "n": 787
+      },
+      {
+       "stated": 0.855,
+       "happened": 0.85,
+       "n": 874
+      },
+      {
+       "stated": 0.931,
+       "happened": 0.923,
+       "n": 1178
+      }
+     ]
+    },
+    "150": {
+     "base_rate": 0.0235,
+     "brier": {
+      "calibrated": 0.0128,
+      "single number (0% or 100%)": 0.018,
+      "normal error model": 0.0146,
+      "base rate": 0.0229
+     },
+     "skill_vs_base_rate": 0.441,
+     "reliability": [
+      {
+       "stated": 0.007,
+       "happened": 0.005,
+       "n": 72449
+      },
+      {
+       "stated": 0.154,
+       "happened": 0.25,
+       "n": 836
+      },
+      {
+       "stated": 0.247,
+       "happened": 0.361,
+       "n": 562
+      },
+      {
+       "stated": 0.344,
+       "happened": 0.522,
+       "n": 318
+      },
+      {
+       "stated": 0.448,
+       "happened": 0.627,
+       "n": 263
+      },
+      {
+       "stated": 0.55,
+       "happened": 0.632,
+       "n": 204
+      },
+      {
+       "stated": 0.648,
+       "happened": 0.807,
+       "n": 171
+      },
+      {
+       "stated": 0.752,
+       "happened": 0.82,
+       "n": 150
+      },
+      {
+       "stated": 0.85,
+       "happened": 0.86,
+       "n": 186
+      },
+      {
+       "stated": 0.938,
+       "happened": 0.863,
+       "n": 95
+      }
+     ]
+    }
+   },
+   "early_warning_100": {
+    "single number": {
+     "bad_days_warned": 0.691,
+     "false_alarms": 0.232,
+     "warnings": 4010
+    },
+    "30% chance": {
+     "bad_days_warned": 0.798,
+     "false_alarms": 0.329,
+     "warnings": 5297
+    },
+    "50% chance": {
+     "bad_days_warned": 0.703,
+     "false_alarms": 0.241,
+     "warnings": 4123
+    }
+   }
+  },
+  "2": {
+   "rows_fitted": 79322,
+   "rows_checked": 75113,
+   "bands": [
+    0,
+    25,
+    50,
+    75,
+    100,
+    150,
+    500.01
+   ],
+   "coverage80": 0.8126,
+   "coverage90": 0.9127,
+   "coverage80_bad_days": 0.6176,
+   "width80": 37.1,
+   "old_range": {
+    "half_width": 11.95,
+    "coverage": 0.6643,
+    "coverage_bad_days": 0.2019
+   },
+   "thresholds": {
+    "50": {
+     "base_rate": 0.324,
+     "brier": {
+      "calibrated": 0.1151,
+      "single number (0% or 100%)": 0.1589,
+      "normal error model": 0.1195,
+      "base rate": 0.219
+     },
+     "skill_vs_base_rate": 0.474,
+     "reliability": [
+      {
+       "stated": 0.039,
+       "happened": 0.044,
+       "n": 30088
+      },
+      {
+       "stated": 0.144,
+       "happened": 0.155,
+       "n": 11360
+      },
+      {
+       "stated": 0.245,
+       "happened": 0.28,
+       "n": 5914
+      },
+      {
+       "stated": 0.347,
+       "happened": 0.399,
+       "n": 3557
+      },
+      {
+       "stated": 0.45,
+       "happened": 0.46,
+       "n": 3038
+      },
+      {
+       "stated": 0.549,
+       "happened": 0.585,
+       "n": 3024
+      },
+      {
+       "stated": 0.651,
+       "happened": 0.673,
+       "n": 3611
+      },
+      {
+       "stated": 0.749,
+       "happened": 0.777,
+       "n": 4658
+      },
+      {
+       "stated": 0.848,
+       "happened": 0.861,
+       "n": 4418
+      },
+      {
+       "stated": 0.955,
+       "happened": 0.947,
+       "n": 5445
+      }
+     ]
+    },
+    "100": {
+     "base_rate": 0.058,
+     "brier": {
+      "calibrated": 0.029,
+      "single number (0% or 100%)": 0.0387,
+      "normal error model": 0.0299,
+      "base rate": 0.0547
+     },
+     "skill_vs_base_rate": 0.47,
+     "reliability": [
+      {
+       "stated": 0.014,
+       "happened": 0.009,
+       "n": 65211
+      },
+      {
+       "stated": 0.142,
+       "happened": 0.125,
+       "n": 3587
+      },
+      {
+       "stated": 0.24,
+       "happened": 0.223,
+       "n": 1357
+      },
+      {
+       "stated": 0.344,
+       "happened": 0.352,
+       "n": 784
+      },
+      {
+       "stated": 0.447,
+       "happened": 0.42,
+       "n": 641
+      },
+      {
+       "stated": 0.553,
+       "happened": 0.506,
+       "n": 695
+      },
+      {
+       "stated": 0.649,
+       "happened": 0.591,
+       "n": 707
+      },
+      {
+       "stated": 0.749,
+       "happened": 0.724,
+       "n": 689
+      },
+      {
+       "stated": 0.854,
+       "happened": 0.803,
+       "n": 868
+      },
+      {
+       "stated": 0.933,
+       "happened": 0.916,
+       "n": 574
+      }
+     ]
+    },
+    "150": {
+     "base_rate": 0.0229,
+     "brier": {
+      "calibrated": 0.015,
+      "single number (0% or 100%)": 0.02,
+      "normal error model": 0.0168,
+      "base rate": 0.0224
+     },
+     "skill_vs_base_rate": 0.33,
+     "reliability": [
+      {
+       "stated": 0.007,
+       "happened": 0.008,
+       "n": 72223
+      },
+      {
+       "stated": 0.139,
+       "happened": 0.213,
+       "n": 853
+      },
+      {
+       "stated": 0.243,
+       "happened": 0.328,
+       "n": 897
+      },
+      {
+       "stated": 0.346,
+       "happened": 0.42,
+       "n": 386
+      },
+      {
+       "stated": 0.446,
+       "happened": 0.632,
+       "n": 258
+      },
+      {
+       "stated": 0.544,
+       "happened": 0.692,
+       "n": 146
+      },
+      {
+       "stated": 0.645,
+       "happened": 0.72,
+       "n": 107
+      },
+      {
+       "stated": 0.76,
+       "happened": 0.735,
+       "n": 102
+      },
+      {
+       "stated": 0.842,
+       "happened": 0.867,
+       "n": 105
+      }
+     ]
+    }
+   },
+   "early_warning_100": {
+    "single number": {
+     "bad_days_warned": 0.574,
+     "false_alarms": 0.296,
+     "warnings": 3552
+    },
+    "30% chance": {
+     "bad_days_warned": 0.697,
+     "false_alarms": 0.387,
+     "warnings": 4958
+    },
+    "50% chance": {
+     "bad_days_warned": 0.572,
+     "false_alarms": 0.295,
+     "warnings": 3533
+    }
+   }
+  },
+  "3": {
+   "rows_fitted": 78747,
+   "rows_checked": 74989,
+   "bands": [
+    0,
+    25,
+    50,
+    75,
+    100,
+    150,
+    500.01
+   ],
+   "coverage80": 0.8073,
+   "coverage90": 0.9092,
+   "coverage80_bad_days": 0.5864,
+   "width80": 39.0,
+   "old_range": {
+    "half_width": 12.71,
+    "coverage": 0.6562,
+    "coverage_bad_days": 0.1869
+   },
+   "thresholds": {
+    "50": {
+     "base_rate": 0.3242,
+     "brier": {
+      "calibrated": 0.1241,
+      "single number (0% or 100%)": 0.1725,
+      "normal error model": 0.129,
+      "base rate": 0.2191
+     },
+     "skill_vs_base_rate": 0.434,
+     "reliability": [
+      {
+       "stated": 0.043,
+       "happened": 0.05,
+       "n": 27058
+      },
+      {
+       "stated": 0.146,
+       "happened": 0.156,
+       "n": 14188
+      },
+      {
+       "stated": 0.245,
+       "happened": 0.282,
+       "n": 6567
+      },
+      {
+       "stated": 0.348,
+       "happened": 0.4,
+       "n": 3603
+      },
+      {
+       "stated": 0.45,
+       "happened": 0.497,
+       "n": 2906
+      },
+      {
+       "stated": 0.551,
+       "happened": 0.571,
+       "n": 3187
+      },
+      {
+       "stated": 0.654,
+       "happened": 0.668,
+       "n": 4135
+      },
+      {
+       "stated": 0.75,
+       "happened": 0.759,
+       "n": 4449
+      },
+      {
+       "stated": 0.848,
+       "happened": 0.848,
+       "n": 4135
+      },
+      {
+       "stated": 0.957,
+       "happened": 0.951,
+       "n": 4761
+      }
+     ]
+    },
+    "100": {
+     "base_rate": 0.0574,
+     "brier": {
+      "calibrated": 0.0307,
+      "single number (0% or 100%)": 0.041,
+      "normal error model": 0.0315,
+      "base rate": 0.0542
+     },
+     "skill_vs_base_rate": 0.434,
+     "reliability": [
+      {
+       "stated": 0.015,
+       "happened": 0.01,
+       "n": 64887
+      },
+      {
+       "stated": 0.142,
+       "happened": 0.121,
+       "n": 3896
+      },
+      {
+       "stated": 0.243,
+       "happened": 0.238,
+       "n": 1532
+      },
+      {
+       "stated": 0.346,
+       "happened": 0.353,
+       "n": 750
+      },
+      {
+       "stated": 0.451,
+       "happened": 0.429,
+       "n": 609
+      },
+      {
+       "stated": 0.551,
+       "happened": 0.473,
+       "n": 674
+      },
+      {
+       "stated": 0.65,
+       "happened": 0.588,
+       "n": 757
+      },
+      {
+       "stated": 0.753,
+       "happened": 0.711,
+       "n": 688
+      },
+      {
+       "stated": 0.852,
+       "happened": 0.824,
+       "n": 788
+      },
+      {
+       "stated": 0.933,
+       "happened": 0.922,
+       "n": 408
+      }
+     ]
+    },
+    "150": {
+     "base_rate": 0.0223,
+     "brier": {
+      "calibrated": 0.0151,
+      "single number (0% or 100%)": 0.0199,
+      "normal error model": 0.0169,
+      "base rate": 0.0218
+     },
+     "skill_vs_base_rate": 0.307,
+     "reliability": [
+      {
+       "stated": 0.008,
+       "happened": 0.008,
+       "n": 72201
+      },
+      {
+       "stated": 0.139,
+       "happened": 0.21,
+       "n": 862
+      },
+      {
+       "stated": 0.248,
+       "happened": 0.321,
+       "n": 903
+      },
+      {
+       "stated": 0.35,
+       "happened": 0.485,
+       "n": 437
+      },
+      {
+       "stated": 0.444,
+       "happened": 0.632,
+       "n": 212
+      },
+      {
+       "stated": 0.552,
+       "happened": 0.721,
+       "n": 129
+      },
+      {
+       "stated": 0.646,
+       "happened": 0.716,
+       "n": 67
+      },
+      {
+       "stated": 0.756,
+       "happened": 0.815,
+       "n": 92
+      },
+      {
+       "stated": 0.837,
+       "happened": 0.845,
+       "n": 58
+      }
+     ]
+    }
+   },
+   "early_warning_100": {
+    "single number": {
+     "bad_days_warned": 0.53,
+     "false_alarms": 0.315,
+     "warnings": 3334
+    },
+    "30% chance": {
+     "bad_days_warned": 0.651,
+     "false_alarms": 0.4,
+     "warnings": 4674
+    },
+    "50% chance": {
+     "bad_days_warned": 0.529,
+     "false_alarms": 0.313,
+     "warnings": 3315
+    }
+   }
+  }
+ }
+}

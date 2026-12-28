@@ -1,0 +1,614 @@
+{
+ "source": "WAQI historical daily dataset (aqicn.org/data-platform/covid19); not fully verified",
+ "train_period": [
+  "2022-12-26",
+  "2025-12-31"
+ ],
+ "test_period": [
+  "2026-01-01",
+  "2026-11-16"
+ ],
+ "deploy_variant": "today",
+ "target_mode": "change",
+ "deploy_model": "Random Forest",
+ "deploy_key": "rf",
+ "target_mode_note": "change = model output is added to today's AQI; level = model output is the AQI",
+ "features": [
+  "pm25",
+  "pm10",
+  "o3",
+  "no2",
+  "so2",
+  "co",
+  "aqi",
+  "temperature",
+  "humidity",
+  "pressure",
+  "wind-speed",
+  "month",
+  "dayofweek",
+  "city_mean_aqi"
+ ],
+ "rf_params": {
+  "min_samples_leaf": 30,
+  "n_estimators": 60
+ },
+ "gb_params": {
+  "learning_rate": 0.05,
+  "max_leaf_nodes": 63,
+  "min_samples_leaf": 100
+ },
+ "global_median_city_mean": 41.34,
+ "results": [
+  {
+   "horizon": 1,
+   "variant": "baseline",
+   "model": "Persistence (tomorrow = today)",
+   "mae": 10.089,
+   "mse": 301.62,
+   "rmse": 17.367,
+   "r2": 0.7869,
+   "category_acc": 0.823
+  },
+  {
+   "horizon": 1,
+   "variant": "baseline",
+   "model": "City long-run mean",
+   "mae": 17.025,
+   "mse": 956.35,
+   "rmse": 30.925,
+   "r2": 0.3243,
+   "category_acc": 0.7212
+  },
+  {
+   "horizon": 1,
+   "variant": "baseline",
+   "model": "City mean for that month",
+   "mae": 15.202,
+   "mse": 880.89,
+   "rmse": 29.68,
+   "r2": 0.3776,
+   "category_acc": 0.7546
+  },
+  {
+   "horizon": 1,
+   "variant": "today / level",
+   "model": "Linear Regression",
+   "mae": 10.165,
+   "mse": 288.36,
+   "rmse": 16.981,
+   "r2": 0.7963,
+   "category_acc": 0.8238
+  },
+  {
+   "horizon": 1,
+   "variant": "today / level",
+   "model": "Decision Tree",
+   "mae": 10.053,
+   "mse": 277.57,
+   "rmse": 16.66,
+   "r2": 0.8039,
+   "category_acc": 0.8248
+  },
+  {
+   "horizon": 1,
+   "variant": "today / level",
+   "model": "Random Forest",
+   "mae": 9.849,
+   "mse": 297.63,
+   "rmse": 17.252,
+   "r2": 0.7897,
+   "category_acc": 0.8312
+  },
+  {
+   "horizon": 1,
+   "variant": "today / level",
+   "model": "Gradient Boosting",
+   "mae": 9.869,
+   "mse": 310.57,
+   "rmse": 17.623,
+   "r2": 0.7806,
+   "category_acc": 0.8304
+  },
+  {
+   "horizon": 1,
+   "variant": "today / change",
+   "model": "Linear Regression",
+   "mae": 10.165,
+   "mse": 288.36,
+   "rmse": 16.981,
+   "r2": 0.7963,
+   "category_acc": 0.8238
+  },
+  {
+   "horizon": 1,
+   "variant": "today / change",
+   "model": "Decision Tree",
+   "mae": 10.275,
+   "mse": 377.2,
+   "rmse": 19.422,
+   "r2": 0.7335,
+   "category_acc": 0.8241
+  },
+  {
+   "horizon": 1,
+   "variant": "today / change",
+   "model": "Random Forest",
+   "mae": 9.718,
+   "mse": 267.21,
+   "rmse": 16.346,
+   "r2": 0.8112,
+   "category_acc": 0.8316
+  },
+  {
+   "horizon": 1,
+   "variant": "today / change",
+   "model": "Gradient Boosting",
+   "mae": 9.861,
+   "mse": 303.69,
+   "rmse": 17.427,
+   "r2": 0.7854,
+   "category_acc": 0.8302
+  },
+  {
+   "horizon": 1,
+   "variant": "history / level",
+   "model": "Linear Regression",
+   "mae": 9.874,
+   "mse": 260.39,
+   "rmse": 16.137,
+   "r2": 0.816,
+   "category_acc": 0.8273
+  },
+  {
+   "horizon": 1,
+   "variant": "history / level",
+   "model": "Decision Tree",
+   "mae": 9.872,
+   "mse": 261.54,
+   "rmse": 16.172,
+   "r2": 0.8152,
+   "category_acc": 0.8246
+  },
+  {
+   "horizon": 1,
+   "variant": "history / level",
+   "model": "Random Forest",
+   "mae": 9.682,
+   "mse": 275.14,
+   "rmse": 16.587,
+   "r2": 0.8056,
+   "category_acc": 0.8314
+  },
+  {
+   "horizon": 1,
+   "variant": "history / level",
+   "model": "Gradient Boosting",
+   "mae": 9.649,
+   "mse": 271.5,
+   "rmse": 16.477,
+   "r2": 0.8082,
+   "category_acc": 0.8326
+  },
+  {
+   "horizon": 1,
+   "variant": "history / change",
+   "model": "Linear Regression",
+   "mae": 9.874,
+   "mse": 260.39,
+   "rmse": 16.137,
+   "r2": 0.816,
+   "category_acc": 0.8273
+  },
+  {
+   "horizon": 1,
+   "variant": "history / change",
+   "model": "Decision Tree",
+   "mae": 9.836,
+   "mse": 265.94,
+   "rmse": 16.308,
+   "r2": 0.8121,
+   "category_acc": 0.8272
+  },
+  {
+   "horizon": 1,
+   "variant": "history / change",
+   "model": "Random Forest",
+   "mae": 9.588,
+   "mse": 255.01,
+   "rmse": 15.969,
+   "r2": 0.8198,
+   "category_acc": 0.8322
+  },
+  {
+   "horizon": 1,
+   "variant": "history / change",
+   "model": "Gradient Boosting",
+   "mae": 9.745,
+   "mse": 294.64,
+   "rmse": 17.165,
+   "r2": 0.7918,
+   "category_acc": 0.8313
+  },
+  {
+   "horizon": 2,
+   "variant": "baseline",
+   "model": "Persistence (tomorrow = today)",
+   "mae": 13.405,
+   "mse": 481.81,
+   "rmse": 21.95,
+   "r2": 0.6581,
+   "category_acc": 0.767
+  },
+  {
+   "horizon": 2,
+   "variant": "baseline",
+   "model": "City long-run mean",
+   "mae": 17.006,
+   "mse": 955.79,
+   "rmse": 30.916,
+   "r2": 0.3218,
+   "category_acc": 0.7215
+  },
+  {
+   "horizon": 2,
+   "variant": "baseline",
+   "model": "City mean for that month",
+   "mae": 15.178,
+   "mse": 880.85,
+   "rmse": 29.679,
+   "r2": 0.375,
+   "category_acc": 0.755
+  },
+  {
+   "horizon": 2,
+   "variant": "today / level",
+   "model": "Linear Regression",
+   "mae": 12.887,
+   "mse": 414.54,
+   "rmse": 20.36,
+   "r2": 0.7058,
+   "category_acc": 0.778
+  },
+  {
+   "horizon": 2,
+   "variant": "today / level",
+   "model": "Decision Tree",
+   "mae": 12.528,
+   "mse": 387.38,
+   "rmse": 19.682,
+   "r2": 0.7251,
+   "category_acc": 0.7827
+  },
+  {
+   "horizon": 2,
+   "variant": "today / level",
+   "model": "Random Forest",
+   "mae": 12.252,
+   "mse": 401.11,
+   "rmse": 20.028,
+   "r2": 0.7154,
+   "category_acc": 0.7898
+  },
+  {
+   "horizon": 2,
+   "variant": "today / level",
+   "model": "Gradient Boosting",
+   "mae": 12.276,
+   "mse": 424.15,
+   "rmse": 20.595,
+   "r2": 0.699,
+   "category_acc": 0.7898
+  },
+  {
+   "horizon": 2,
+   "variant": "today / change",
+   "model": "Linear Regression",
+   "mae": 12.887,
+   "mse": 414.54,
+   "rmse": 20.36,
+   "r2": 0.7058,
+   "category_acc": 0.778
+  },
+  {
+   "horizon": 2,
+   "variant": "today / change",
+   "model": "Decision Tree",
+   "mae": 12.895,
+   "mse": 524.1,
+   "rmse": 22.893,
+   "r2": 0.6281,
+   "category_acc": 0.7819
+  },
+  {
+   "horizon": 2,
+   "variant": "today / change",
+   "model": "Random Forest",
+   "mae": 12.166,
+   "mse": 379.85,
+   "rmse": 19.49,
+   "r2": 0.7305,
+   "category_acc": 0.7905
+  },
+  {
+   "horizon": 2,
+   "variant": "today / change",
+   "model": "Gradient Boosting",
+   "mae": 12.271,
+   "mse": 416.83,
+   "rmse": 20.416,
+   "r2": 0.7042,
+   "category_acc": 0.7907
+  },
+  {
+   "horizon": 2,
+   "variant": "history / level",
+   "model": "Linear Regression",
+   "mae": 12.282,
+   "mse": 363.45,
+   "rmse": 19.064,
+   "r2": 0.7421,
+   "category_acc": 0.7851
+  },
+  {
+   "horizon": 2,
+   "variant": "history / level",
+   "model": "Decision Tree",
+   "mae": 12.27,
+   "mse": 378.85,
+   "rmse": 19.464,
+   "r2": 0.7312,
+   "category_acc": 0.7864
+  },
+  {
+   "horizon": 2,
+   "variant": "history / level",
+   "model": "Random Forest",
+   "mae": 11.938,
+   "mse": 365.1,
+   "rmse": 19.108,
+   "r2": 0.7409,
+   "category_acc": 0.7921
+  },
+  {
+   "horizon": 2,
+   "variant": "history / level",
+   "model": "Gradient Boosting",
+   "mae": 11.958,
+   "mse": 368.44,
+   "rmse": 19.195,
+   "r2": 0.7386,
+   "category_acc": 0.7923
+  },
+  {
+   "horizon": 2,
+   "variant": "history / change",
+   "model": "Linear Regression",
+   "mae": 12.282,
+   "mse": 363.45,
+   "rmse": 19.064,
+   "r2": 0.7421,
+   "category_acc": 0.7851
+  },
+  {
+   "horizon": 2,
+   "variant": "history / change",
+   "model": "Decision Tree",
+   "mae": 12.195,
+   "mse": 364.78,
+   "rmse": 19.099,
+   "r2": 0.7412,
+   "category_acc": 0.787
+  },
+  {
+   "horizon": 2,
+   "variant": "history / change",
+   "model": "Random Forest",
+   "mae": 11.886,
+   "mse": 352.27,
+   "rmse": 18.769,
+   "r2": 0.75,
+   "category_acc": 0.7927
+  },
+  {
+   "horizon": 2,
+   "variant": "history / change",
+   "model": "Gradient Boosting",
+   "mae": 12.015,
+   "mse": 378.4,
+   "rmse": 19.453,
+   "r2": 0.7315,
+   "category_acc": 0.7923
+  },
+  {
+   "horizon": 3,
+   "variant": "baseline",
+   "model": "Persistence (tomorrow = today)",
+   "mae": 14.7,
+   "mse": 562.45,
+   "rmse": 23.716,
+   "r2": 0.5997,
+   "category_acc": 0.7448
+  },
+  {
+   "horizon": 3,
+   "variant": "baseline",
+   "model": "City long-run mean",
+   "mae": 17.001,
+   "mse": 956.06,
+   "rmse": 30.92,
+   "r2": 0.3195,
+   "category_acc": 0.7216
+  },
+  {
+   "horizon": 3,
+   "variant": "baseline",
+   "model": "City mean for that month",
+   "mae": 15.176,
+   "mse": 882.08,
+   "rmse": 29.7,
+   "r2": 0.3722,
+   "category_acc": 0.7549
+  },
+  {
+   "horizon": 3,
+   "variant": "today / level",
+   "model": "Linear Regression",
+   "mae": 13.776,
+   "mse": 459.14,
+   "rmse": 21.427,
+   "r2": 0.6732,
+   "category_acc": 0.7652
+  },
+  {
+   "horizon": 3,
+   "variant": "today / level",
+   "model": "Decision Tree",
+   "mae": 13.335,
+   "mse": 427.23,
+   "rmse": 20.669,
+   "r2": 0.6959,
+   "category_acc": 0.7707
+  },
+  {
+   "horizon": 3,
+   "variant": "today / level",
+   "model": "Random Forest",
+   "mae": 13.073,
+   "mse": 447.6,
+   "rmse": 21.156,
+   "r2": 0.6814,
+   "category_acc": 0.7777
+  },
+  {
+   "horizon": 3,
+   "variant": "today / level",
+   "model": "Gradient Boosting",
+   "mae": 13.034,
+   "mse": 455.82,
+   "rmse": 21.35,
+   "r2": 0.6756,
+   "category_acc": 0.7786
+  },
+  {
+   "horizon": 3,
+   "variant": "today / change",
+   "model": "Linear Regression",
+   "mae": 13.776,
+   "mse": 459.14,
+   "rmse": 21.427,
+   "r2": 0.6732,
+   "category_acc": 0.7652
+  },
+  {
+   "horizon": 3,
+   "variant": "today / change",
+   "model": "Decision Tree",
+   "mae": 13.415,
+   "mse": 450.89,
+   "rmse": 21.234,
+   "r2": 0.6791,
+   "category_acc": 0.7699
+  },
+  {
+   "horizon": 3,
+   "variant": "today / change",
+   "model": "Random Forest",
+   "mae": 12.956,
+   "mse": 416.41,
+   "rmse": 20.406,
+   "r2": 0.7036,
+   "category_acc": 0.7783
+  },
+  {
+   "horizon": 3,
+   "variant": "today / change",
+   "model": "Gradient Boosting",
+   "mae": 13.029,
+   "mse": 448.54,
+   "rmse": 21.179,
+   "r2": 0.6808,
+   "category_acc": 0.7785
+  },
+  {
+   "horizon": 3,
+   "variant": "history / level",
+   "model": "Linear Regression",
+   "mae": 13.048,
+   "mse": 398.62,
+   "rmse": 19.965,
+   "r2": 0.7163,
+   "category_acc": 0.7719
+  },
+  {
+   "horizon": 3,
+   "variant": "history / level",
+   "model": "Decision Tree",
+   "mae": 13.075,
+   "mse": 433.87,
+   "rmse": 20.83,
+   "r2": 0.6912,
+   "category_acc": 0.7741
+  },
+  {
+   "horizon": 3,
+   "variant": "history / level",
+   "model": "Random Forest",
+   "mae": 12.692,
+   "mse": 400.02,
+   "rmse": 20.0,
+   "r2": 0.7153,
+   "category_acc": 0.7812
+  },
+  {
+   "horizon": 3,
+   "variant": "history / level",
+   "model": "Gradient Boosting",
+   "mae": 12.699,
+   "mse": 407.12,
+   "rmse": 20.177,
+   "r2": 0.7102,
+   "category_acc": 0.7811
+  },
+  {
+   "horizon": 3,
+   "variant": "history / change",
+   "model": "Linear Regression",
+   "mae": 13.048,
+   "mse": 398.62,
+   "rmse": 19.965,
+   "r2": 0.7163,
+   "category_acc": 0.7719
+  },
+  {
+   "horizon": 3,
+   "variant": "history / change",
+   "model": "Decision Tree",
+   "mae": 12.974,
+   "mse": 408.28,
+   "rmse": 20.206,
+   "r2": 0.7094,
+   "category_acc": 0.7746
+  },
+  {
+   "horizon": 3,
+   "variant": "history / change",
+   "model": "Random Forest",
+   "mae": 12.631,
+   "mse": 387.41,
+   "rmse": 19.683,
+   "r2": 0.7243,
+   "category_acc": 0.7812
+  },
+  {
+   "horizon": 3,
+   "variant": "history / change",
+   "model": "Gradient Boosting",
+   "mae": 12.702,
+   "mse": 405.22,
+   "rmse": 20.13,
+   "r2": 0.7116,
+   "category_acc": 0.7809
+  }
+ ]
+}
