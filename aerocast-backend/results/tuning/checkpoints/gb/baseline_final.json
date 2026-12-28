@@ -1,0 +1,32 @@
+{
+  "model": "gb",
+  "model_label": "Gradient Boosting",
+  "strategy": "baseline",
+  "params": {},
+  "cv": {
+    "rmse_mean": 11.31504402352753,
+    "rmse_std": 0.03322549473078617,
+    "mae_mean": 6.890961316681666,
+    "mae_std": 0.02810838803120724,
+    "r2_mean": 0.9306682260858313,
+    "r2_std": 0.00026023234206735415,
+    "category_acc_mean": 0.9264807835739551,
+    "category_acc_std": 0.0012092990526386103,
+    "fit_time_mean": 0.6014579772949219
+  },
+  "test": {
+    "mae": 6.911822011428832,
+    "mse": 127.98514414113052,
+    "rmse": 11.313051937524662,
+    "r2": 0.930983792189939,
+    "within10": 0.7678205591708845,
+    "within20": 0.9058959990359122,
+    "category_acc": 0.9266690768859966
+  },
+  "train_r2": 0.9337429690093885,
+  "fit_time_s": 0.68,
+  "predict_time_s": 0.102,
+  "model_size_mb": 0.39,
+  "eval_wall_time_s": 4.8,
+  "trees_used": 100
+}

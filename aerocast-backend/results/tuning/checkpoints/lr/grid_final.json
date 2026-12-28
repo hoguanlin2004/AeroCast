@@ -1,0 +1,40 @@
+{
+  "model": "lr",
+  "model_label": "Linear Regression",
+  "strategy": "grid",
+  "params": {
+    "alpha": 1.0,
+    "degree": 2
+  },
+  "cv": {
+    "rmse_mean": 14.004170588577566,
+    "rmse_std": 0.05479791034953878,
+    "mae_mean": 9.403587310062852,
+    "mae_std": 0.032600524692391,
+    "r2_mean": 0.893797209769388,
+    "r2_std": 0.0006150575397081781,
+    "category_acc_mean": 0.8487625099677295,
+    "category_acc_std": 0.0011928937999475394,
+    "fit_time_mean": 0.7083444118499755
+  },
+  "test": {
+    "mae": 9.469707747002756,
+    "mse": 197.8604336944781,
+    "rmse": 14.066287132519303,
+    "r2": 0.8933034228239118,
+    "within10": 0.6828753916606412,
+    "within20": 0.8524192576524464,
+    "category_acc": 0.8480959267293323
+  },
+  "train_r2": 0.8938870187703378,
+  "fit_time_s": 0.61,
+  "predict_time_s": 0.081,
+  "model_size_mb": 0.0,
+  "eval_wall_time_s": 3.0,
+  "candidates": 12,
+  "failed": 0,
+  "search_time_s": 8.9,
+  "search_best_rmse": 14.005180800785126,
+  "search_rows": 265536,
+  "search_folds": 3
+}

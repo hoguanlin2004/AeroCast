@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | AeroCast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <main class="container section">
+    <span class="eyebrow">Final Year Project</span>
+    <h1 class="page-title">About AeroCast</h1>
+    <p class="page-lead">A Final Year Project that forecasts air quality, shows how sure each forecast is, and explains what it means for you.</p>
+
+    <nav class="chips" aria-label="Jump to section">
+      <a class="chip" href="#features">Features</a>
+      <a class="chip" href="#what">What it does</a>
+      <a class="chip" href="#sdg">SDG alignment</a>
+      <a class="chip" href="#numbers">In numbers</a>
+      <a class="chip" href="#methodology">Methodology</a>
+      <a class="chip" href="#stack">Built with</a>
+      <a class="chip" href="#author">Project details</a>
+    </nav>
+
+    <!-- Feature carousel (3D carousel from the Prism Flux template) -->
+    <section class="fx-section" id="features" aria-roledescription="carousel" aria-label="AeroCast features">
+      <div class="fx-container">
+        <div class="fx-indicators" id="indicators" role="group" aria-label="Choose a feature"></div>
+        <div class="fx-carousel" id="carousel"></div>
+        <div class="fx-controls">
+          <button class="fx-btn" id="prevBtn" type="button" aria-label="Previous feature">&lsaquo;</button>
+          <button class="fx-btn" id="nextBtn" type="button" aria-label="Next feature">&rsaquo;</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="what">
+      <div class="prism-line" aria-hidden="true"></div>
+      <h2 class="philosophy-headline">Forecasts that show<br>how sure they are</h2>
+      <div class="prose">
+        <p>Platforms like IQAir and the World Air Quality Index already show today's air, and some offer forecasts, but a forecast usually arrives as a single number. It doesn't say how likely the air is to cross the level that matters to you, or how accurate it has been in your city. AeroCast pairs a live station feed with machine learning models trained on years of global data, and gives every forecast day an 80% likely range, the chance of going above your own limit, and a trust badge based on its record in that city. It also tests whether a policy changed a city's air, maps twelve years of air quality around the world, and lets you ask AeroBot what the numbers mean.</p>
+        <p>It's a Final Year Project built to demonstrate that pipeline end to end: data preparation, model comparison, and a usable interface around the result. It isn't a certified monitoring product, and its predictions shouldn't be treated as a substitute for an official air quality warning.</p>
+      </div>
+      <div class="pillars">
+        <div class="panel pillar">
+          <div class="pillar-icon" aria-hidden="true">📡</div>
+          <h3 class="pillar-title">Monitor</h3>
+          <p class="pillar-description">Live readings from thousands of official stations through the World Air Quality Index, on a map and a 3D globe, with health guidance for every category.</p>
+        </div>
+        <div class="panel pillar">
+          <div class="pillar-icon" aria-hidden="true">🔮</div>
+          <h3 class="pillar-title">Predict</h3>
+          <p class="pillar-description">A Gradient Boosting model estimates AQI from pollutant readings, and Random Forest models forecast the next three days, each with an 80% range and the chance of crossing your limit.</p>
+        </div>
+        <div class="panel pillar">
+          <div class="pillar-icon" aria-hidden="true">💬</div>
+          <h3 class="pillar-title">Explain</h3>
+          <p class="pillar-description">The dashboard, the Policy Lab and AeroBot, the AI assistant, turn the data into plain answers: what changed, whether a measure worked, and what it means for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="sdg">
+      <div class="block-header">
+        <h2 class="block-title">Alignment with SDG 11</h2>
+        <p class="block-subtitle">Sustainable Cities and Communities, Target 11.6.</p>
+      </div>
+      <div class="panel prose">
+        <p>The United Nations' Sustainable Development Goal 11 calls for cities that are inclusive, safe, resilient and sustainable. Target 11.6 specifically asks countries to reduce the adverse per-capita environmental impact of cities, with air quality named as one of the indicators tracked. A tool that makes air quality easier to understand and anticipate, rather than only easier to look up, supports that target in a small way: people and city planners can act on a forecast, not just a snapshot.</p>
+      </div>
+    </section>
+
+    <section class="block" id="numbers">
+      <div class="block-header">
+        <h2 class="block-title">In numbers</h2>
+        <p class="block-subtitle">The data behind AeroCast, and how well its models do.</p>
+      </div>
+      <span class="eyebrow stats-label">WAQI daily city data · Dashboard, Planet Pulse, Air League, Policy Lab and forecast</span>
+      <div class="stats-grid">
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">📅</div>
+          <div class="stat-number" data-target="1.9" data-decimals="1" data-suffix="M">1.9M</div>
+          <div class="stat-label">Daily readings</div>
+          <p class="stat-description">City-days of WAQI data, from January 2015 to November 2026.</p>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">🗺️</div>
+          <div class="stat-number" data-target="95">95</div>
+          <div class="stat-label">Countries</div>
+          <p class="stat-description">Covered by the daily data, on every inhabited continent.</p>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">🌍</div>
+          <div class="stat-number" data-target="618">618</div>
+          <div class="stat-label">Cities</div>
+          <p class="stat-description">On the Planet Pulse globe, with weekly history back to 2015.</p>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">✅</div>
+          <div class="stat-number" data-target="81.7" data-decimals="1" data-suffix="%">81.7%</div>
+          <div class="stat-label">Forecast ranges</div>
+          <p class="stat-description">How often tomorrow's 80% range held the real AQI on unseen 2026 days.</p>
+        </div>
+      </div>
+      <span class="eyebrow stats-label">Kaggle training data · Predict page</span>
+      <div class="stats-grid">
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">🗂️</div>
+          <div class="stat-number" data-target="331920">331,920</div>
+          <div class="stat-label">Records</div>
+          <p class="stat-description">Monthly city readings in the World Air Pollution and AQI Dataset.</p>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">🌍</div>
+          <div class="stat-number" data-target="24">24</div>
+          <div class="stat-label">Countries</div>
+          <p class="stat-description">Covered by the training data, from Japan and India to the United States.</p>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">🏙️</div>
+          <div class="stat-number" data-target="2270">2,270</div>
+          <div class="stat-label">Cities</div>
+          <p class="stat-description">Across 442 states or regions, monitored over twelve years.</p>
+        </div>
+        <div class="panel stat-card">
+          <div class="stat-icon" aria-hidden="true">🎯</div>
+          <div class="stat-number" data-target="94.0" data-decimals="1" data-suffix="%">94.0%</div>
+          <div class="stat-label">Variation explained</div>
+          <p class="stat-description">R² of Gradient Boosting, the best of the four models compared.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="methodology">
+      <div class="block-header">
+        <h2 class="block-title">Methodology</h2>
+        <p class="block-subtitle">Built following CRISP-DM, on a global historical dataset.</p>
+      </div>
+      <p class="prose mb-4">The project follows the CRISP-DM framework, the standard cycle for data mining and applied machine learning projects:</p>
+      <div class="crisp-grid">
+        <div class="panel crisp-step"><div class="step-no">01</div><h3>Business understanding</h3><p>Define the predictive gap in existing air quality platforms and scope AQI as the target to forecast.</p></div>
+        <div class="panel crisp-step"><div class="step-no">02</div><h3>Data understanding</h3><p>Explore the dataset's distributions, correlations and quality issues before touching the model.</p></div>
+        <div class="panel crisp-step"><div class="step-no">03</div><h3>Data preparation</h3><p>Clean, treat outliers, and engineer the feature set the models are trained on.</p></div>
+        <div class="panel crisp-step"><div class="step-no">04</div><h3>Modelling</h3><p>Train and tune multiple candidate models on identical train/test splits.</p></div>
+        <div class="panel crisp-step"><div class="step-no">05</div><h3>Evaluation</h3><p>Compare models on held-out error metrics and select the best empirically, rather than assuming in advance.</p></div>
+        <div class="panel crisp-step"><div class="step-no">06</div><h3>Deployment</h3><p>Serve the chosen model through a web dashboard and prediction interface.</p></div>
+      </div>
+      <div class="prose mt-4">
+        <p class="dash-summary">The models are trained on the <strong>World Air Pollution and AQI Dataset (2014–2025)</strong> from Kaggle: <strong>331,920</strong> records across <strong>24</strong> countries and <strong>2,270</strong> cities.</p>
+        <p>Four regression models are trained and compared on the same split: Linear Regression as a baseline, a Decision Tree Regressor to isolate how much an ensemble actually helps, and two ensembles, a Random Forest (trees trained independently and averaged) and Gradient Boosting (trees built one after another, each correcting the last). Each is scored on MAE, MSE, RMSE and R², and the model with the lowest RMSE is selected on those results rather than assumed in advance. Gradient Boosting came out best. The current comparison is on the <a href="dashboard.html#modelSection">Dashboard</a> page.</p>
+        <p>The 3-day forecast, Planet Pulse, the Air League, the Policy Lab and the Dashboard's charts use a second source, WAQI's daily city data (95 countries, January 2015 to November 2026). Where each dataset comes from, and how readings from faulty sensors are handled, is explained on the <a href="sources.html">Data sources</a> page.</p>
+      </div>
+    </section>
+
+    <section class="block" id="stack">
+      <div class="block-header">
+        <h2 class="block-title">Built with</h2>
+        <p class="block-subtitle">The tools and services behind it, from data preparation to deployment.</p>
+      </div>
+      <div class="category-tabs" role="group" aria-label="Filter tools">
+        <button class="category-tab active" type="button" data-category="all" aria-pressed="true">All</button>
+        <button class="category-tab" type="button" data-category="ml" aria-pressed="false">Machine learning</button>
+        <button class="category-tab" type="button" data-category="backend" aria-pressed="false">Backend</button>
+        <button class="category-tab" type="button" data-category="frontend" aria-pressed="false">Frontend</button>
+        <button class="category-tab" type="button" data-category="data" aria-pressed="false">Data &amp; services</button>
+      </div>
+      <div class="hex-grid" id="skillsGrid"></div>
+    </section>
+
+    <section class="block" id="author">
+      <div class="block-header">
+        <h2 class="block-title">Project details</h2>
+        <p class="block-subtitle">Academic context.</p>
+      </div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon" aria-hidden="true">🎓</div>
+          <div class="info-text">
+            <h3 class="h5 mb-1">Final Year Project</h3>
+            <p>AeroCast is a Final Year Project by Ho Guan Lin (TP070102), for the BSc (Hons) Computer Science with a Data Analytics specialism programme at Asia Pacific University of Technology and Innovation (APU), Malaysia.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon" aria-hidden="true">📚</div>
+          <div class="info-text">
+            <h3 class="h5 mb-1">Data and attribution</h3>
+            <p>For where the data comes from and how it's licensed, see <a href="sources.html">Data sources &amp; attribution</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

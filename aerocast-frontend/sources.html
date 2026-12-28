@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data sources | AeroCast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="sources">
+  <div id="site-header"></div>
+
+  <main class="container section">
+    <span class="eyebrow">Attribution</span>
+    <h1 class="page-title">Data sources &amp; attribution</h1>
+    <p class="page-lead">AeroCast uses separate data for separate jobs: WAQI's live feed for today's air, WAQI's daily city history for the forecast and the analysis, and a Kaggle dataset to train the Predict models. This page credits every source and explains what the site keeps about you.</p>
+
+    <nav class="chips" aria-label="Jump to section">
+      <a class="chip" href="#live">Live data</a>
+      <a class="chip" href="#daily">Daily history</a>
+      <a class="chip" href="#training">Training data</a>
+      <a class="chip" href="#quality">Data quality</a>
+      <a class="chip" href="#thresholds">Category thresholds</a>
+      <a class="chip" href="#maps">Map &amp; globe</a>
+      <a class="chip" href="#aerobot">AeroBot</a>
+      <a class="chip" href="#privacy">Your data</a>
+    </nav>
+    <div class="prism-line" aria-hidden="true"></div>
+
+    <div class="info-list">
+      <section class="info-item" id="live">
+        <div class="info-icon" aria-hidden="true">📡</div>
+        <div class="info-text">
+          <h2>Live readings</h2>
+          <p class="info-sub">Powers the Live page, the Map, My places, alerts, and the live views of Planet Pulse and the Air League</p>
+          <p>Real-time readings come from the World Air Quality Index (WAQI) project (<a href="https://aqicn.org" target="_blank" rel="noopener">aqicn.org</a>), which gathers data from official monitoring stations run by environmental agencies worldwide.</p>
+          <p>These readings are provisional: they can be revised or briefly go offline, and AeroCast hasn't validated them independently. Treat them as an indication, not an official measurement.</p>
+        </div>
+      </section>
+
+      <section class="info-item" id="daily">
+        <div class="info-icon" aria-hidden="true">📅</div>
+        <div class="info-text">
+          <h2>Daily city history</h2>
+          <p class="info-sub">Powers the 3-day forecast, the Dashboard, Planet Pulse, the Air League and the Policy Lab</p>
+          <p>WAQI's <a href="https://aqicn.org/data-platform/covid19/" target="_blank" rel="noopener">historical daily dataset</a> gives each day's median pollutant and weather readings for about 600 cities. AeroCast uses the files from 29 December 2014 to 16 November 2026: 618 cities in 95 countries, about 1.9 million city-days (the Dashboard counts from 1 January 2015). For 2015 to 2018, WAQI only published January to early July, so the later months of those years are gaps. The 3-day forecast and the weather analysis use the 2023 to 2026 part (590 cities in 92 countries).</p>
+          <p>Credit goes to WAQI and the originating environmental protection agencies. WAQI states this data is not fully verified, so AeroCast uses it for estimates and analysis only. The daily files stay on the server and are not redistributed: pages and CSV exports show only summaries.</p>
+        </div>
+      </section>
+
+      <section class="info-item" id="training">
+        <div class="info-icon" aria-hidden="true">🗂️</div>
+        <div class="info-text">
+          <h2>Training data</h2>
+          <p class="info-sub">Powers the Predict page and the Dashboard's Model data section</p>
+          <p>The four Predict models were trained on the <a href="https://www.kaggle.com/datasets/ashyou09/world-air-pollution-and-aqi-dataset-20142025" target="_blank" rel="noopener">World Air Pollution and AQI Dataset (2014–2025)</a> from Kaggle: 331,920 monthly records covering 24 countries, 442 states or regions and 2,270 cities, from January 2014 to December 2025. The Dashboard's Model data section (CO and PM10 on one scale, correlations, feature importance and the model results) uses the same dataset.</p>
+          <p>It is separate from WAQI's data above. A prediction on the Predict page is the model's estimate from the values you enter, not a live measurement.</p>
+        </div>
+      </section>
+
+      <section class="info-item" id="quality">
+        <div class="info-icon" aria-hidden="true">🧹</div>
+        <div class="info-text">
+          <h2>Data quality</h2>
+          <p class="info-sub">Readings from faulty sensors are left out</p>
+          <p>Some stations report impossible values, such as a carbon monoxide sensor in Seattle that read 500 on 405 days. Before the live forecast, the Dashboard and its report card, Planet Pulse (including its Accuracy view), the Air League and the Policy Lab use WAQI's data, AeroCast removes a reading when:</p>
+          <ul>
+            <li>a gas sub-index (O₃, NO₂, SO₂ or CO) is 300 or more, or</li>
+            <li>the PM2.5 sub-index is 250 or more on a day when the PM10 sub-index is 100 or less.</li>
+          </ul>
+          <p>Only that reading is removed, not the whole day, and the day's AQI is then worked out from the readings that remain. WAQI's own live AQI already ignores such sensors. The forecast model was trained before these checks were added.</p>
+        </div>
+      </section>
+
+      <section class="info-item" id="thresholds">
+        <div class="info-icon" aria-hidden="true">🎚️</div>
+        <div class="info-text">
+          <h2>AQI category thresholds</h2>
+          <p class="info-sub">Good through Hazardous, and what they mean</p>
+          <p>The six health categories used throughout AeroCast, with their colours and health guidance, follow the US EPA's <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" rel="noopener">AQI breakpoints</a>: 0–50 Good, 51–100 Moderate, 101–150 Unhealthy for sensitive groups, 151–200 Unhealthy, 201–300 Very unhealthy and 301–500 Hazardous. The activity planner's advice also follows the US EPA's guidance.</p>
+        </div>
+      </section>
+
+      <section class="info-item" id="maps">
+        <div class="info-icon" aria-hidden="true">🗺️</div>
+        <div class="info-text">
+          <h2>Map and globe</h2>
+          <p class="info-sub">The Map page and Planet Pulse</p>
+          <p>Map tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, shown with Leaflet and darkened to match the site; nearby stations are grouped with Leaflet.markercluster.</p>
+          <p>Planet Pulse draws its globe with globe.gl, using NASA's Blue Marble image of the Earth. City positions and populations come from WAQI's city list.</p>
+        </div>
+      </section>
+
+      <section class="info-item" id="aerobot">
+        <div class="info-icon" aria-hidden="true">💬</div>
+        <div class="info-text">
+          <h2>AeroBot</h2>
+          <p class="info-sub">The Assistant page and the chat button</p>
+          <p>AeroBot's answers are written by a large language model (openai/gpt-oss-120b) run by <a href="https://groq.com" target="_blank" rel="noopener">Groq</a>; Anthropic's Claude can be used instead. If neither is available, or a daily limit is reached, AeroBot answers from built-in rules.</p>
+          <p>AI answers can be wrong. AeroBot is there to explain air quality: it never diagnoses or gives medical advice.</p>
+        </div>
+      </section>
+
+      <section class="info-item" id="privacy">
+        <div class="info-icon" aria-hidden="true">🔒</div>
+        <div class="info-text">
+          <h2>Your data</h2>
+          <p class="info-sub">What AeroCast keeps, and where</p>
+          <ul>
+            <li><strong>Location.</strong> When you allow it, your position is rounded to about 1 km, used only to find the nearest station, and never stored.</li>
+            <li><strong>Saved places, alerts, your Air League team and your activity planner settings</strong> stay in your browser. The server keeps none of them.</li>
+            <li><strong>Predictions.</strong> When you record a prediction with the button on the Predict page, the values and the results are logged on the server, without any personal details.</li>
+            <li><strong>Contact form and feedback.</strong> Your name, email and message are stored on the server and emailed to the project owner through <a href="https://www.brevo.com" target="_blank" rel="noopener">Brevo</a>, only so we can reply.</li>
+            <li><strong>AeroBot.</strong> Your messages, and the city you are looking at, are sent to the AI provider to get an answer. AeroCast doesn't store them, so please don't type personal details.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/sources.js"></script>
+</body>
+</html>

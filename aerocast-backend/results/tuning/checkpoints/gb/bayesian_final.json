@@ -1,0 +1,43 @@
+{
+  "model": "gb",
+  "model_label": "Gradient Boosting",
+  "strategy": "bayesian",
+  "params": {
+    "l2_regularization": 5.5453849298993125,
+    "learning_rate": 0.031894093847975834,
+    "max_leaf_nodes": 255,
+    "min_samples_leaf": 34
+  },
+  "cv": {
+    "rmse_mean": 10.577490958429134,
+    "rmse_std": 0.0286586692948737,
+    "mae_mean": 5.9090645243874445,
+    "mae_std": 0.026311748849897617,
+    "r2_mean": 0.9394120008451121,
+    "r2_std": 0.0002593191922741736,
+    "category_acc_mean": 0.9363325536107567,
+    "category_acc_std": 0.0010059556439814003,
+    "fit_time_mean": 10.73817710876465
+  },
+  "test": {
+    "mae": 5.896634681365584,
+    "mse": 110.91699116762784,
+    "rmse": 10.531713591226636,
+    "r2": 0.9401878228644226,
+    "within10": 0.7881115931549771,
+    "within20": 0.9212460833935888,
+    "category_acc": 0.9369577006507592
+  },
+  "train_r2": 0.9586420413029314,
+  "fit_time_s": 8.72,
+  "predict_time_s": 0.65,
+  "model_size_mb": 14.52,
+  "eval_wall_time_s": 69.4,
+  "trees_used": 505,
+  "candidates": 36,
+  "failed": 0,
+  "search_time_s": 855.8,
+  "search_best_rmse": 10.618899855423392,
+  "search_rows": 265536,
+  "search_folds": 3
+}

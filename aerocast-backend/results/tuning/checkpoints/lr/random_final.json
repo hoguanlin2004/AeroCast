@@ -1,0 +1,40 @@
+{
+  "model": "lr",
+  "model_label": "Linear Regression",
+  "strategy": "random",
+  "params": {
+    "alpha": 1.270279799421368,
+    "degree": 2
+  },
+  "cv": {
+    "rmse_mean": 14.004169983523804,
+    "rmse_std": 0.05479327523007391,
+    "mae_mean": 9.403624984377236,
+    "mae_std": 0.03259995944652526,
+    "r2_mean": 0.8937972187570505,
+    "r2_std": 0.0006150425591959467,
+    "category_acc_mean": 0.8487587440567557,
+    "category_acc_std": 0.0011979642345059044,
+    "fit_time_mean": 0.6873488426208496
+  },
+  "test": {
+    "mae": 9.469739279424218,
+    "mse": 197.86042417100052,
+    "rmse": 14.066286793997929,
+    "r2": 0.8933034279594634,
+    "within10": 0.6828452639190167,
+    "within20": 0.8524192576524464,
+    "category_acc": 0.8480959267293323
+  },
+  "train_r2": 0.8938870156151558,
+  "fit_time_s": 0.6,
+  "predict_time_s": 0.083,
+  "model_size_mb": 0.0,
+  "eval_wall_time_s": 3.0,
+  "candidates": 12,
+  "failed": 0,
+  "search_time_s": 9.4,
+  "search_best_rmse": 14.005179932029845,
+  "search_rows": 265536,
+  "search_folds": 3
+}

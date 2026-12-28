@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | AeroCast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="dashboard">
+  <div id="site-header"></div>
+
+  <main class="container section">
+    <span class="eyebrow">Analytics</span>
+    <h1 class="page-title">Air quality dashboard</h1>
+    <p class="page-lead">See the world's air on the Planet Pulse globe, test whether a measure really cleaned a city's air in the Policy Lab, and explore twelve years of records and the four models.</p>
+    <div class="prism-line" aria-hidden="true"></div>
+
+    <div class="dash-tabs" role="tablist" aria-label="Dashboard sections">
+      <button type="button" role="tab" id="tab-pulse" aria-controls="panel-pulse" aria-selected="true" data-tab="pulse">
+        <span aria-hidden="true">🌍</span> Planet Pulse<small>The world's air, live and since 2015</small></button>
+      <button type="button" role="tab" id="tab-policy" aria-controls="panel-policy" aria-selected="false" tabindex="-1" data-tab="policy">
+        <span aria-hidden="true">🧪</span> Policy Lab<small>Did a measure change the air?</small></button>
+      <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1" data-tab="data">
+        <span aria-hidden="true">📊</span> Data &amp; models<small>Twelve years of records, four models</small></button>
+    </div>
+
+    <div class="dash-panel" role="tabpanel" id="panel-pulse" aria-labelledby="tab-pulse">
+    <section class="dash-section pulse" id="pulseSection" aria-labelledby="pulseTitle">
+      <div class="pulse-head">
+        <div>
+          <span class="eyebrow">Planet Pulse</span>
+          <h2 id="pulseTitle">The world's air on one globe</h2>
+          <p class="section-note mb-0">Every column is a city: its height and colour show the AQI, and its width the city's population. Drag the globe to turn it, and pick a city to see its story since 2015.</p>
+        </div>
+        <div class="pulse-modes" role="group" aria-label="What the globe shows">
+          <button type="button" data-mode="live" aria-pressed="false">Live <span class="pulse-mode-sub"></span></button>
+          <button type="button" data-mode="timelapse" aria-pressed="false">Time-lapse</button>
+          <button type="button" data-mode="tomorrow" aria-pressed="false">Tomorrow</button>
+          <button type="button" data-mode="accuracy" aria-pressed="false" disabled>Accuracy</button>
+        </div>
+      </div>
+
+      <div class="pulse-stage">
+        <div class="pulse-globe-wrap">
+          <div class="pulse-globe" id="pulseGlobe" role="img" aria-label="3D globe of air quality by city"></div>
+          <div class="pulse-zoom">
+            <button type="button" id="pulseZoomIn" aria-label="Zoom in">+</button>
+            <button type="button" id="pulseZoomOut" aria-label="Zoom out">−</button>
+            <button type="button" id="pulseReset" aria-label="Reset the view">⟲</button>
+          </div>
+          <p class="pulse-stage-msg" id="pulseStageMsg" role="status">Loading the globe…</p>
+        </div>
+
+        <aside class="pulse-side" aria-label="Planet Pulse details">
+          <div class="pulse-card">
+            <p class="pulse-status" id="pulseStatus" aria-live="polite"></p>
+            <h3 class="chart-title" id="pulseHighTitle">Highest</h3>
+            <ol class="pulse-list" id="pulseHigh"></ol>
+            <h3 class="chart-title mt-3" id="pulseLowTitle">Lowest</h3>
+            <ol class="pulse-list" id="pulseLow"></ol>
+          </div>
+          <div class="pulse-card pulse-event" id="pulseEvent" hidden></div>
+          <div class="pulse-card" id="pulseCity" hidden></div>
+          <div class="pulse-legend" id="pulseLegend" aria-label="AQI colours"></div>
+        </aside>
+      </div>
+
+      <div class="pulse-timeline" id="pulseTimeline" hidden>
+        <div class="pulse-controls">
+          <button class="btn btn-primary btn-sm" type="button" id="pulsePlay" aria-pressed="false">▶ Play</button>
+          <select class="form-select form-select-sm" id="pulseSpeed" aria-label="Playback speed">
+            <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+          </select>
+        </div>
+        <div class="pulse-track-wrap">
+          <div class="pulse-week"><span id="pulseWeek">–</span> <span class="pulse-count" id="pulseCount"></span></div>
+          <div class="pulse-track" id="pulseTrack">
+            <input type="range" id="pulseRange" min="0" max="0" value="0" aria-label="Week to show">
+          </div>
+          <div class="pulse-years" id="pulseYears" aria-hidden="true"></div>
+        </div>
+        <p class="pulse-note" id="pulseNote" aria-live="polite"></p>
+        <div class="pulse-events-wrap" id="pulseEventsWrap">
+          <span class="pulse-events-label">Jump to an event:</span>
+          <div class="pulse-events" id="pulseEvents"></div>
+        </div>
+      </div>
+      <p class="source-note" id="pulseSource"></p>
+    </section>
+    </div>
+
+    <div class="dash-panel" role="tabpanel" id="panel-policy" aria-labelledby="tab-policy" hidden>
+    <section class="dash-section policy" id="policySection" aria-labelledby="policyTitle">
+      <span class="eyebrow">Policy Lab</span>
+      <h2 id="policyTitle">Did a measure change the air?</h2>
+      <p class="section-note">Pick a country, a city, a pollutant and when a measure began (and ended, if it was temporary): a low-emission zone, a traffic ban, a burning ban, a lockdown. AeroCast learns how that city's air normally follows the weather and the seasons, then works out what the air would have been <em>without</em> the measure, and checks whether the difference is bigger than chance.</p>
+
+      <div class="policy-examples" id="policyExamplesWrap" hidden>
+        <span class="policy-examples-label">Try a known case:</span>
+        <div class="policy-examples-list" id="policyExamples"></div>
+      </div>
+
+      <form class="policy-form" id="policyForm" novalidate>
+        <div class="policy-field">
+          <label for="policyCountry">Country</label>
+          <select class="form-select" id="policyCountry" aria-describedby="policyHint" required></select>
+        </div>
+        <div class="policy-field">
+          <label for="policyCity">City</label>
+          <select class="form-select" id="policyCity" aria-describedby="policyHint" required disabled></select>
+        </div>
+        <div class="policy-field policy-pollutant">
+          <label for="policyPollutant">Pollutant</label>
+          <select class="form-select" id="policyPollutant"></select>
+        </div>
+        <div class="policy-field">
+          <label for="policyStart">Measure began</label>
+          <input class="form-control" type="date" id="policyStart" required>
+        </div>
+        <div class="policy-field">
+          <label for="policyEnd">Ended <span>(optional)</span></label>
+          <input class="form-control" type="date" id="policyEnd">
+        </div>
+        <button class="btn btn-primary policy-run" type="submit" id="policyRun">Run analysis</button>
+      </form>
+      <p class="policy-hint" id="policyHint" aria-live="polite"></p>
+
+      <div class="policy-result" id="policyResult" aria-live="polite" hidden></div>
+      <p class="source-note" id="policySource"></p>
+    </section>
+    </div>
+
+    <div class="dash-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" hidden>
+    <form class="filters panel" id="filters" aria-label="Filters">
+      <div>
+        <label for="countrySelect">Country</label>
+        <select class="form-select" id="countrySelect"><option value="">All countries</option></select>
+      </div>
+      <div>
+        <label for="citySelect">City</label>
+        <select class="form-select" id="citySelect" disabled><option value="">All cities</option></select>
+      </div>
+      <div>
+        <label for="monthFrom">From</label>
+        <div class="d-flex gap-2">
+          <select class="form-select" id="monthFrom" aria-label="From month"></select>
+          <select class="form-select" id="yearFrom" aria-label="From year"></select>
+        </div>
+      </div>
+      <div>
+        <label for="monthTo">To</label>
+        <div class="d-flex gap-2">
+          <select class="form-select" id="monthTo" aria-label="To month"></select>
+          <select class="form-select" id="yearTo" aria-label="To year"></select>
+        </div>
+      </div>
+      <button class="btn btn-quiet" id="resetBtn" type="button">Reset filters</button>
+    </form>
+    <p class="dash-summary" id="summary" aria-live="polite">Loading summary…</p>
+    <div class="export-bar" id="exportBar">
+      <span class="export-label">Take this selection with you:</span>
+      <a class="btn btn-quiet btn-sm" id="exportMonthly" href="#">⬇ Monthly CSV</a>
+      <a class="btn btn-quiet btn-sm" id="exportCities" href="#">⬇ City summary CSV</a>
+      <a class="btn btn-primary btn-sm" id="openReport" href="report.html">📄 Report card</a>
+    </div>
+    <p class="source-note dash-data-source" id="dataSource">Air quality data: WAQI's daily city data. The model sections at the bottom use the Kaggle dataset the prediction models were trained on.</p>
+
+    <section class="dash-section" id="trendSection">
+      <div class="section-tools">
+        <div>
+          <h2>How air quality changed over time</h2>
+          <p class="section-note mb-0">Monthly average of every daily reading. Gaps are months with no data (WAQI published only January to early July for 2015–2018). Pollutants are shown as AQI sub-indices, so they share one scale. On the AQI view, the coloured bands show the health category each level falls in.</p>
+        </div>
+        <div>
+          <label class="form-label small text-secondary mb-1" for="measureSelect">Measure</label>
+          <select class="form-select" id="measureSelect">
+            <option>AQI</option><option>PM2.5</option><option>PM10</option>
+            <option>NO2</option><option>SO2</option><option>O3</option><option>CO</option>
+          </select>
+        </div>
+      </div>
+      <div class="chart-box mt-3" id="trendChart"></div>
+    </section>
+
+    <section class="dash-section" id="compareSection">
+      <div class="section-tools">
+        <div>
+          <h2>Compare countries</h2>
+          <p class="section-note mb-0">Add up to five countries to see their monthly averages side by side. This chart follows the date range above but ignores the country and city filters.</p>
+        </div>
+        <div>
+          <label class="form-label small text-secondary mb-1" for="compareMeasure">Measure</label>
+          <select class="form-select" id="compareMeasure">
+            <option>AQI</option><option>PM2.5</option><option>PM10</option>
+            <option>NO2</option><option>SO2</option><option>O3</option><option>CO</option>
+          </select>
+        </div>
+      </div>
+      <div class="compare-picker mt-3">
+        <label class="visually-hidden" for="compareAdd">Add a country to compare</label>
+        <select class="form-select" id="compareAdd"></select>
+        <div class="compare-chips" id="compareChips" aria-label="Countries being compared"></div>
+      </div>
+      <div class="chart-box mt-3" id="compareChart"></div>
+    </section>
+
+    <section class="dash-section" id="categorySection">
+      <h2>How often each health category occurs</h2>
+      <p class="section-note" id="categoryNote">Share of days in each US EPA health category.</p>
+      <div class="chart-box medium"><canvas id="categoryChart" aria-label="Days in each AQI category"></canvas></div>
+    </section>
+
+    <section class="dash-section" id="pollutantSection">
+      <h2>Which pollutants are highest</h2>
+      <p class="section-note" id="pollutantNote">Average of each pollutant on the AQI scale.</p>
+      <div class="chart-box medium"><canvas id="pollutantChart" aria-label="Average pollutant levels"></canvas></div>
+    </section>
+
+    <section class="dash-section" id="weatherSection">
+      <h2>How weather affects air quality</h2>
+      <p class="section-note" id="weatherNote">WAQI's recent daily readings (the years the forecast model learned from), over every city, so the filters above do not apply here.</p>
+      <div class="row gy-5 gx-lg-5">
+        <div class="col-lg-6">
+          <h3 class="chart-title">Wind clears fine particles</h3>
+          <p class="chart-sub">Average PM2.5 on days with each wind speed.</p>
+          <div class="chart-box medium"><canvas id="windChart" aria-label="Average PM2.5 by wind speed"></canvas></div>
+        </div>
+        <div class="col-lg-6">
+          <h3 class="chart-title">Warm days bring ozone, cold days trap smoke</h3>
+          <p class="chart-sub">Change from each city's usual level on days warmer or colder than usual for that city.</p>
+          <div class="chart-box medium"><canvas id="tempChart" aria-label="Change in pollutants on warmer and colder days"></canvas></div>
+        </div>
+      </div>
+      <h3 class="chart-title mt-5">How each pollutant moves with the weather</h3>
+      <p class="chart-sub">Correlation within each city: positive means the pollutant tends to rise when that weather measure rises.</p>
+      <div class="chart-box short" id="weatherHeat"></div>
+      <p class="source-note" id="weatherSource"></p>
+    </section>
+
+    <div class="dash-group" id="modelDataHead">
+      <span class="eyebrow">Model data</span>
+      <h2 class="dash-group-title">What the prediction models learned from</h2>
+      <p class="section-note">The sections below describe the Kaggle dataset the Predict page's four models were trained on (24 countries, January 2014 to December 2025, pollutant concentrations) and how those models scored. The filters above don't apply to them.</p>
+    </div>
+
+    <section class="dash-section" id="normSection">
+      <h2>Carbon monoxide and PM10 on one scale</h2>
+      <p class="section-note">In the training data the two are measured in different units (mg/m³ and µg/m³), so each is rescaled to run from 0 (its lowest month) to 1 (its highest). That shows whether they rise and fall together, not how large they are. Hover to see the real values. All countries in the dataset.</p>
+      <div class="chart-box" id="normChart"></div>
+    </section>
+
+    <section class="dash-section" id="heatSection">
+      <h2>How the measures relate to each other</h2>
+      <p class="section-note">Correlation between AQI and the model's 11 input features across the whole training dataset. Values near 1 rise together; values below 0 move in opposite directions.</p>
+      <div class="chart-box tall" id="heatmap"></div>
+    </section>
+
+    <section class="dash-section" id="modelSection">
+      <div class="row gy-5 gx-lg-5">
+        <div class="col-lg-6">
+          <h2>What the model relies on</h2>
+          <p class="section-note" id="importanceNote">Share of the prediction each feature accounts for.</p>
+          <div class="chart-box medium"><canvas id="importanceChart" aria-label="Feature importance"></canvas></div>
+        </div>
+        <div class="col-lg-6">
+          <h2>How the four models compare</h2>
+          <p class="section-note">All four were trained and tested on the same split. Lower error and higher R² are better.</p>
+          <div id="modelTable"></div>
+          <p class="table-note" id="modelNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dash-section" id="modelChartSection">
+      <h2>Model errors at a glance</h2>
+      <p class="section-note">The same results as the table, drawn as bars. Shorter error bars and a taller R² bar are better.</p>
+      <div class="row gy-5 gx-lg-5">
+        <div class="col-lg-7">
+          <div class="chart-box medium"><canvas id="errorChart" aria-label="Model errors"></canvas></div>
+        </div>
+        <div class="col-lg-5">
+          <div class="chart-box medium"><canvas id="r2Chart" aria-label="Model R squared"></canvas></div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+  <script src="js/pulse.js"></script>
+  <script src="js/policy.js"></script>
+  <script src="js/dash-tabs.js"></script>
+</body>
+</html>

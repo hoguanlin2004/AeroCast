@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My places | AeroCast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="places">
+  <div id="site-header"></div>
+
+  <main class="container section">
+    <span class="eyebrow">Your watchlist</span>
+    <h1 class="page-title">My places</h1>
+    <p class="page-lead">Save the places you care about, such as home, work or family, and compare their air quality and 3-day forecasts side by side. Saved in this browser only, no account needed.</p>
+    <div class="prism-line" aria-hidden="true"></div>
+
+    <div class="panel places-bar">
+      <form class="places-add" id="addForm" role="search">
+        <label class="visually-hidden" for="addInput">City to add</label>
+        <input class="form-control" id="addInput" type="search" placeholder="Add a city, for example Singapore" autocomplete="off" required>
+        <button class="btn btn-primary" id="addBtn" type="submit">Add place</button>
+        <button class="btn btn-quiet" id="addHere" type="button">Add my location</button>
+      </form>
+      <div class="places-tools">
+        <label class="visually-hidden" for="sortSelect">Sort places</label>
+        <select class="form-select" id="sortSelect">
+          <option value="mine">My order</option>
+          <option value="clean">Cleanest first</option>
+          <option value="dirty">Most polluted first</option>
+        </select>
+        <button class="btn btn-quiet" id="refreshBtn" type="button">Refresh</button>
+      </div>
+      <p class="places-msg" id="placesMsg" role="status"></p>
+    </div>
+
+    <p class="places-summary" id="placesSummary" aria-live="polite"></p>
+    <div class="places-grid" id="placesGrid"></div>
+
+    <div class="places-empty panel" id="placesEmpty" hidden>
+      <div class="pillar-icon" aria-hidden="true">⭐</div>
+      <h2>No places saved yet</h2>
+      <p>Add a city above, or tap <strong>☆ Save place</strong> on the Live page or the map. Try one of these:</p>
+      <div class="chips justify-content-center" id="quickAdd"></div>
+    </div>
+
+    <section class="panel alerts-panel" id="alerts" aria-labelledby="alertsTitle">
+      <div class="alerts-head">
+        <div>
+          <span class="eyebrow">Notifications</span>
+          <h2 class="h4 mb-1" id="alertsTitle">AQI alerts</h2>
+          <p class="text-secondary mb-0">Get notified when one of your places gets worse. Checked every 10 minutes while any AeroCast page is open in a browser tab.</p>
+        </div>
+        <div class="alerts-tools">
+          <span class="notify-status" id="notifyStatus"></span>
+          <button class="btn btn-quiet btn-sm" id="notifyBtn" type="button" hidden>Allow notifications</button>
+          <button class="btn btn-quiet btn-sm" id="checkNow" type="button">Check now</button>
+        </div>
+      </div>
+
+      <form class="alert-form" id="alertForm">
+        <div>
+          <label class="form-label" for="alertPlaceSel">Place</label>
+          <select class="form-select" id="alertPlaceSel" required></select>
+        </div>
+        <div>
+          <label class="form-label" for="alertType">When</label>
+          <select class="form-select" id="alertType">
+            <option value="live">Live AQI goes above</option>
+            <option value="forecast">Forecast predicts above</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="alertThreshold">Level</label>
+          <select class="form-select" id="alertThreshold"></select>
+        </div>
+        <button class="btn btn-primary" id="alertAdd" type="submit">Add alert</button>
+      </form>
+      <p class="places-msg" id="alertMsg" role="status"></p>
+      <ul class="alert-list" id="alertList"></ul>
+      <p class="plan-note mb-0">No push server is used, so alerts can't reach you when AeroCast is closed. Allowing notifications lets them appear even when the tab is in the background.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/places-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "model": "gb",
+  "model_label": "Gradient Boosting",
+  "strategy": "grid",
+  "params": {
+    "l2_regularization": 1.0,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 255,
+    "min_samples_leaf": 20
+  },
+  "cv": {
+    "rmse_mean": 10.60428703663068,
+    "rmse_std": 0.02275131217063132,
+    "mae_mean": 5.927506955375806,
+    "mae_std": 0.026592339165928163,
+    "r2_mean": 0.9391046590493348,
+    "r2_std": 0.00021148107513703048,
+    "category_acc_mean": 0.9362421705418841,
+    "category_acc_std": 0.0008434933263018512,
+    "fit_time_mean": 7.350242233276367
+  },
+  "test": {
+    "mae": 5.906129195242047,
+    "mse": 111.28899262574815,
+    "rmse": 10.549359820659648,
+    "r2": 0.9399872204420745,
+    "within10": 0.7887593395999036,
+    "within20": 0.9212159556519643,
+    "category_acc": 0.9368522535550735
+  },
+  "train_r2": 0.9647416640165289,
+  "fit_time_s": 7.99,
+  "predict_time_s": 0.503,
+  "model_size_mb": 14.03,
+  "eval_wall_time_s": 49.8,
+  "trees_used": 488,
+  "candidates": 36,
+  "failed": 0,
+  "search_time_s": 425.4,
+  "search_best_rmse": 10.650297121654381,
+  "search_rows": 265536,
+  "search_folds": 3
+}

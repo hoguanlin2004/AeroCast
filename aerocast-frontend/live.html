@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live air quality | AeroCast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="live">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container">
+        <p class="hero-tagline">Predict. Visualise.<br>Breathe easier.</p>
+        <form class="search" id="searchForm" role="search">
+          <label class="visually-hidden" for="cityInput">City</label>
+          <input class="form-control" id="cityInput" type="search" placeholder="Search a city, for example Jakarta" autocomplete="off" required>
+          <button class="btn btn-primary" id="searchBtn" type="submit">Search</button>
+          <button class="btn btn-quiet" id="locateBtn" type="button">Use my location</button>
+        </form>
+        <div class="chips" id="cityChips" role="group" aria-label="Quick picks"></div>
+
+        <div class="state-msg" id="heroError" role="alert" hidden></div>
+
+        <div class="row gy-4 gx-lg-4 align-items-stretch hero-body" id="heroBody" aria-live="polite">
+          <div class="col-lg-7">
+            <div class="panel reading-card h-100">
+              <div class="place-row">
+                <span class="eyebrow">Live reading</span>
+                <div class="d-flex gap-2">
+                  <button class="save-place" id="alertPlace" type="button" disabled>🔔 Alert me</button>
+                  <button class="save-place" id="savePlace" type="button" disabled>☆ Save place</button>
+                </div>
+              </div>
+              <h1 class="hero-place" id="place">Loading readings…</h1>
+              <p class="hero-updated" id="updated">&nbsp;</p>
+              <div class="hero-reading">
+                <div class="hero-number" id="aqiValue">--</div>
+                <div class="hero-band"><span class="dot" id="bandDot"></span><span id="bandName"></span></div>
+              </div>
+              <p class="hero-sub" id="mainPollutant"></p>
+              <div id="ribbon"></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="panel guidance-card h-100">
+              <h2>What this means</h2>
+              <dl class="guidance" id="guidance"></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="detail" hidden>
+      <div class="panel outlook" id="outlook" aria-live="polite">
+        <div class="outlook-head">
+          <div>
+            <span class="eyebrow">Random Forest forecast</span>
+            <h2 class="h4 mb-1">Next 3 days</h2>
+            <p class="text-secondary mb-0">Forecast by our Random Forest model from the reading above, with the chance of going above <em>your</em> limit.</p>
+          </div>
+          <div class="outlook-limit">
+            <label for="limitSelect">Your limit</label>
+            <select class="form-select form-select-sm" id="limitSelect">
+              <option value="auto">Automatic (from the planner)</option>
+              <option value="50">AQI 50: very sensitive</option>
+              <option value="100">AQI 100: sensitive groups</option>
+              <option value="150">AQI 150: everyone</option>
+              <option value="200">AQI 200: very unhealthy air only</option>
+            </select>
+          </div>
+        </div>
+        <div class="outlook-days" id="outlookDays"></div>
+        <div class="outlook-trust" id="outlookTrust" hidden></div>
+        <p class="outlook-note" id="outlookNote"></p>
+      </div>
+
+      <div class="panel planner" id="planner">
+        <div class="planner-head">
+          <div>
+            <span class="eyebrow">Activity planner</span>
+            <h2 class="h4 mb-1">Can I go outside?</h2>
+            <p class="text-secondary mb-0">Pick your activity and, if one applies, the group that makes you more sensitive to polluted air.</p>
+          </div>
+        </div>
+        <div class="planner-controls">
+          <div class="plan-activities" id="planActivities" role="radiogroup" aria-label="Activity"></div>
+          <fieldset class="chip-group plan-groups" id="planGroups">
+            <legend class="plan-legend">Applies to me <span>(choose one; saved only in this browser)</span></legend>
+          </fieldset>
+          <p class="plan-groups-note">Health agencies give all sensitive groups the same activity advice, so choosing any of these switches to it (with an automatic limit of AQI 100). If more than one applies, choose the one that matters most to you. On days above AQI 100, a tip for your group appears under the days.</p>
+        </div>
+        <p class="plan-best" id="planBest" aria-live="polite"></p>
+        <div class="plan-days" id="planDays" aria-live="polite"></div>
+        <div class="plan-tips" id="planTips" aria-live="polite" hidden></div>
+        <div class="plan-foot">
+          <p class="plan-note mb-0">Based on the US EPA's activity guidance for each AQI level (Air Quality Guide for Particle Pollution, 2023). General information, not medical advice: follow your doctor's advice if you have a health condition.</p>
+          <button class="btn btn-quiet btn-sm" id="planAsk" type="button">Ask AeroBot why</button>
+        </div>
+      </div>
+
+      <div class="row gy-4 gx-lg-4">
+        <div class="col-lg-7">
+          <div class="panel h-100">
+            <h2 class="h4">Pollutants at this station</h2>
+            <p class="text-secondary mb-3">Each bar is that pollutant's own AQI on a 0 to 300 scale, coloured by health category.</p>
+            <div id="pollutants"></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel h-100">
+            <h2 class="h4 mb-3">Weather</h2>
+            <dl class="weather-list" id="weather"></dl>
+          </div>
+        </div>
+      </div>
+      <p class="source-note">Source: World Air Quality Index project (aqicn.org) and the originating environmental agencies. Live readings are provisional and may change. The forecast model was trained on WAQI's historical daily data, which WAQI states is not fully verified.</p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/live.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report card | AeroCast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="report" class="report-body">
+  <div id="site-header"></div>
+
+  <main class="container section">
+    <div class="report-toolbar no-print">
+      <a class="btn btn-quiet btn-sm" href="dashboard.html">&larr; Back to dashboard</a>
+      <button class="btn btn-primary btn-sm" id="printBtn" type="button" disabled>🖨 Print / Save as PDF</button>
+    </div>
+
+    <div class="state-msg" id="reportError" role="alert" hidden></div>
+
+    <article class="report-sheet" id="report" aria-busy="true">
+      <header class="rp-header">
+        <div class="rp-brand"><img src="assets/icon.svg" alt="" width="36" height="36"><span>AeroCast</span></div>
+        <div class="rp-title">
+          <p class="rp-kicker">Air quality report card</p>
+          <h1 id="rpPlace">Loading…</h1>
+          <p class="rp-period" id="rpPeriod"></p>
+        </div>
+      </header>
+
+      <section class="rp-figures" id="rpFigures" aria-label="Key figures"></section>
+
+      <p class="rp-summary" id="rpSummary"></p>
+
+      <section class="rp-grid">
+        <div class="rp-block rp-wide">
+          <h2>Monthly average AQI</h2>
+          <div class="rp-chart"><canvas id="rpTrend" aria-label="Monthly average AQI over the selected period"></canvas></div>
+        </div>
+        <div class="rp-block">
+          <h2>Typical year</h2>
+          <p class="rp-hint">Average AQI for each calendar month across the period.</p>
+          <div class="rp-chart short"><canvas id="rpSeason" aria-label="Average AQI by calendar month"></canvas></div>
+        </div>
+        <div class="rp-block">
+          <h2>Health categories</h2>
+          <p class="rp-hint">Share of days in each category, from each city's daily AQI.</p>
+          <div class="rp-chart short"><canvas id="rpCats" aria-label="Share of days in each AQI category"></canvas></div>
+        </div>
+        <div class="rp-block">
+          <h2>Worst and best months</h2>
+          <div class="rp-months" id="rpMonths"></div>
+        </div>
+        <div class="rp-block">
+          <h2>Average pollutant levels</h2>
+          <table class="rp-table" id="rpPollutants"></table>
+        </div>
+      </section>
+
+      <footer class="rp-footer" id="rpFooter"></footer>
+    </article>
+  </main>
+
+  <div id="site-footer" class="no-print"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

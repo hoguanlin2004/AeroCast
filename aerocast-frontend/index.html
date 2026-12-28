@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroCast | Predict. Visualise. Breathe easier.</title>
+  <meta name="description" content="AeroCast monitors live air quality around the world, forecasts the next three days with machine learning, and explains what the numbers mean for your health.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="home" class="home">
+  <div id="site-header"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="home-hero">
+      <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero-particles" id="particles" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="row align-items-center gy-5 gx-lg-5">
+          <div class="col-lg-6">
+            <span class="eyebrow" data-reveal="up">Air quality intelligence &middot; SDG 11</span>
+            <h1 class="home-title" data-reveal="up" data-delay="1">
+              See the air<br>you'll breathe
+              <span class="rotator"><span id="rotator">today</span></span>
+            </h1>
+            <p class="home-lead" data-reveal="up" data-delay="2">AeroCast reads live data from thousands of monitoring stations, forecasts the next three days with machine learning, and explains what every number means for your health, in plain language.</p>
+            <div class="home-ctas" data-reveal="up" data-delay="3">
+              <a class="btn btn-primary btn-lg" href="live.html">Check live air quality</a>
+              <a class="btn btn-quiet btn-lg" href="predict.html">Try a prediction</a>
+            </div>
+            <ul class="hero-points" data-reveal="up" data-delay="4">
+              <li><span class="tick" aria-hidden="true"></span>Live readings worldwide</li>
+              <li><span class="tick" aria-hidden="true"></span>3-day ML forecast</li>
+              <li><span class="tick" aria-hidden="true"></span>Free and transparent</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-6">
+            <!-- Live widget: real data from /api/live and /api/forecast -->
+            <div class="live-widget tilt" id="liveWidget" data-reveal="zoom" data-delay="2">
+              <div class="lw-head">
+                <span class="lw-pulse" aria-hidden="true"></span>
+                <span class="lw-label">Live now</span>
+                <span class="lw-city" id="lwCity">Loading…</span>
+              </div>
+              <div class="lw-body" id="lwBody" aria-live="polite">
+                <div class="lw-reading">
+                  <div class="lw-number" id="lwNumber">--</div>
+                  <div>
+                    <div class="lw-band" id="lwBand"><span class="dot"></span><span>Fetching reading</span></div>
+                    <div class="lw-updated" id="lwUpdated">&nbsp;</div>
+                  </div>
+                </div>
+                <div id="lwRibbon"></div>
+                <div class="lw-forecast" id="lwForecast"></div>
+              </div>
+              <p class="lw-note" id="lwNote" hidden></p>
+              <a class="lw-link" id="lwLink" href="live.html">Open the full reading <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#numbers" aria-label="Scroll to learn more"><span></span></a>
+    </section>
+
+    <!-- ============ Air League (js/league.js) ============ -->
+    <section class="container home-block league" id="league" aria-labelledby="leagueTitle">
+      <div class="block-header" data-reveal="up">
+        <span class="eyebrow">Air League</span>
+        <h2 class="block-title" id="leagueTitle">Every city against its own air</h2>
+        <p class="block-subtitle">Each day, every city plays its <strong>expected AQI</strong>: what its air is normally like at this time of year. Cleaner than expected is a win, about the same is a draw, and dirtier is a loss, so even a polluted city can top the table by improving.</p>
+      </div>
+
+      <div class="league-today panel" id="leagueToday" data-reveal="up">
+        <div class="league-today-head">
+          <div class="league-today-title">
+            <span class="league-live"><span class="league-live-dot" aria-hidden="true"></span>Live</span>
+            <h3>Today's matchday</h3>
+          </div>
+          <p class="league-score" id="leagueScore" aria-live="polite">Loading today's matches…</p>
+        </div>
+        <div class="league-today-grid">
+          <div>
+            <h4 class="league-sub">Biggest wins right now</h4>
+            <ol class="league-matches" id="leagueWins"></ol>
+          </div>
+          <div>
+            <h4 class="league-sub">Heaviest defeats right now</h4>
+            <ol class="league-matches" id="leagueLosses"></ol>
+          </div>
+          <div class="league-team" id="leagueTeam" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="league-board panel" data-reveal="up" data-delay="1">
+        <div class="league-controls">
+          <div class="league-season">
+            <label class="league-label" for="leagueSeason">Season</label>
+            <select class="form-select" id="leagueSeason" aria-describedby="leagueNote"></select>
+          </div>
+          <div class="league-regions" id="leagueRegions" role="group" aria-label="Region"></div>
+        </div>
+        <div class="league-awards" id="leagueAwards"></div>
+        <div class="league-table-wrap">
+          <table class="league-table" id="leagueTable">
+            <caption class="visually-hidden" id="leagueCaption">Air League table</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="lt-pos">#</th>
+                <th scope="col" class="lt-city">City</th>
+                <th scope="col" class="lt-played" title="Matches played">P</th>
+                <th scope="col" class="lt-wide" title="Won">W</th>
+                <th scope="col" class="lt-wide" title="Drawn">D</th>
+                <th scope="col" class="lt-wide" title="Lost">L</th>
+                <th scope="col" class="lt-wide" title="AQI difference: expected minus actual, added up over the season">+/−</th>
+                <th scope="col" title="Points: 3 for a win, 1 for a draw">Pts</th>
+                <th scope="col" class="lt-form">Form</th>
+                <th scope="col"><span class="visually-hidden">Follow</span></th>
+              </tr>
+            </thead>
+            <tbody id="leagueBody"></tbody>
+          </table>
+        </div>
+        <div class="league-foot">
+          <button class="btn btn-quiet btn-sm" type="button" id="leagueMore" hidden>Show the full table</button>
+          <p class="league-note" id="leagueNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ My places (js/places.js, rendered by home.js) ============ -->
+    <section class="container home-block" id="myPlaces">
+      <div class="home-places-head" data-reveal="up">
+        <div>
+          <span class="eyebrow">Your watchlist</span>
+          <h2 class="block-title text-start mb-0">My places</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-quiet btn-sm" href="map.html">Open the map</a>
+          <a class="btn btn-quiet btn-sm" href="places.html">Manage places</a>
+        </div>
+      </div>
+      <div class="home-places" id="homePlaces" data-reveal="up" data-delay="1"></div>
+    </section>
+
+    <!-- ============ Numbers ============ -->
+    <section class="container home-block" id="numbers">
+      <div class="numbers-strip">
+        <div class="number-item" data-reveal="up">
+          <div class="number-value" data-count="331920">331,920</div>
+          <div class="number-label">Historical records</div>
+        </div>
+        <div class="number-item" data-reveal="up" data-delay="1">
+          <div class="number-value" data-count="590">590</div>
+          <div class="number-label">Cities in the forecast data</div>
+        </div>
+        <div class="number-item" data-reveal="up" data-delay="2">
+          <div class="number-value" data-count="92">92</div>
+          <div class="number-label">Countries in the forecast data</div>
+        </div>
+        <div class="number-item" data-reveal="up" data-delay="3">
+          <div class="number-value" data-count="94.0" data-decimals="1" data-suffix="%">94.0%</div>
+          <div class="number-label">Variation explained (R²)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Features ============ -->
+    <section class="container home-block" id="features">
+      <div class="block-header" data-reveal="up">
+        <span class="eyebrow">What you can do</span>
+        <h2 class="block-title">One place for clean-air decisions</h2>
+        <p class="block-subtitle">Real-time monitoring, machine learning forecasts and plain-language guidance, without paywalls or jargon.</p>
+      </div>
+      <div class="feature-grid">
+        <a class="feature-card tilt" href="live.html" data-reveal="up">
+          <span class="feature-icon" aria-hidden="true">📡</span>
+          <h3>Live air quality</h3>
+          <p>Search any city or use your location for the current AQI, the main pollutant, the weather and what it means for you.</p>
+          <span class="feature-more">Open live AQI <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="live.html#outlook" data-reveal="up" data-delay="1">
+          <span class="feature-icon" aria-hidden="true">🔮</span>
+          <h3>3-day risk forecast</h3>
+          <p>A Random Forest trained on daily data from 590 cities forecasts the next three days, each with an 80% likely range, the chance of passing your own limit and a trust badge for that city.</p>
+          <span class="feature-more">See the forecast <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="dashboard.html#pulse" data-reveal="up" data-delay="2">
+          <span class="feature-icon" aria-hidden="true">🌍</span>
+          <h3>Planet Pulse</h3>
+          <p>A 3D globe of about 600 cities: the air right now, a weekly time-lapse since 2015, and tomorrow's forecast with its accuracy.</p>
+          <span class="feature-more">Spin the globe <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="dashboard.html#policy" data-reveal="up">
+          <span class="feature-icon" aria-hidden="true">🧪</span>
+          <h3>Policy Lab</h3>
+          <p>Did a measure really clean a city's air? The weather is accounted for, and the result is checked against 20 placebo periods.</p>
+          <span class="feature-more">Test a measure <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="#league" data-reveal="up" data-delay="1">
+          <span class="feature-icon" aria-hidden="true">🏆</span>
+          <h3>Air League</h3>
+          <p>Every city plays its own expected air each day: wins, draws and losses, season tables, awards and a team to follow.</p>
+          <span class="feature-more">See the table <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="predict.html" data-reveal="up" data-delay="2">
+          <span class="feature-icon" aria-hidden="true">🎛️</span>
+          <h3>Predict AQI</h3>
+          <p>Enter pollutant and weather readings and compare what four machine learning models predict.</p>
+          <span class="feature-more">Try a prediction <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="dashboard.html#data" data-reveal="up">
+          <span class="feature-icon" aria-hidden="true">📊</span>
+          <h3>Data &amp; models</h3>
+          <p>Twelve years of trends, country comparisons, health categories and model results, filterable by place and date.</p>
+          <span class="feature-more">Explore the data <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="dashboard.html#weatherSection" data-reveal="up" data-delay="1">
+          <span class="feature-icon" aria-hidden="true">🌦️</span>
+          <h3>Weather and air</h3>
+          <p>See how wind clears particles and heat builds ozone, measured across more than 740,000 city-days of real data.</p>
+          <span class="feature-more">View the analysis <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="feature-card tilt" href="assistant.html" data-reveal="up" data-delay="2">
+          <span class="feature-icon" aria-hidden="true">💬</span>
+          <h3>AeroBot assistant</h3>
+          <p>Ask what an AQI level means or what PM2.5 is. Educational only: it never diagnoses or gives medical advice.</p>
+          <span class="feature-more">Ask a question <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="container home-block" id="how">
+      <div class="block-header" data-reveal="up">
+        <span class="eyebrow">How it works</span>
+        <h2 class="block-title">From sensor to forecast</h2>
+        <p class="block-subtitle">Every prediction follows the same transparent pipeline, built with the CRISP-DM method.</p>
+      </div>
+      <ol class="pipeline" id="pipeline">
+        <li class="pipe-step" data-reveal="up">
+          <span class="pipe-icon" aria-hidden="true">🛰️</span>
+          <h3>Collect</h3>
+          <p>Live station readings from WAQI and twelve years of historical records.</p>
+        </li>
+        <li class="pipe-step" data-reveal="up" data-delay="1">
+          <span class="pipe-icon" aria-hidden="true">🧹</span>
+          <h3>Clean</h3>
+          <p>Fix dates, handle outliers and standardise categories across countries.</p>
+        </li>
+        <li class="pipe-step" data-reveal="up" data-delay="2">
+          <span class="pipe-icon" aria-hidden="true">🌲</span>
+          <h3>Train</h3>
+          <p>Compare Linear Regression, Decision Tree, Random Forest and Gradient Boosting on the same split.</p>
+        </li>
+        <li class="pipe-step" data-reveal="up" data-delay="3">
+          <span class="pipe-icon" aria-hidden="true">🎯</span>
+          <h3>Predict</h3>
+          <p>Serve the best model through a fast web API, with a 3-day forecast.</p>
+        </li>
+        <li class="pipe-step" data-reveal="up" data-delay="4">
+          <span class="pipe-icon" aria-hidden="true">💡</span>
+          <h3>Explain</h3>
+          <p>Turn each number into a health category and practical guidance.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ AQI guide ============ -->
+    <section class="container home-block" id="aqi-guide">
+      <div class="row gy-5 gx-lg-5 align-items-center">
+        <div class="col-lg-5" data-reveal="left">
+          <span class="eyebrow">Understand the scale</span>
+          <h2 class="block-title text-start">What does the number mean?</h2>
+          <p class="home-copy">The Air Quality Index turns pollutant measurements into one number from 0 to 500, split into six health categories. Choose a category to see what health agencies suggest.</p>
+        </div>
+        <div class="col-lg-7" data-reveal="right">
+          <div class="aqi-guide" id="aqiGuide">
+            <div class="guide-scale" role="tablist" aria-label="AQI categories" id="guideScale"></div>
+            <div class="guide-panel" id="guidePanel" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Models ============ -->
+    <section class="container home-block" id="models">
+      <div class="row gy-5 gx-lg-5 align-items-center">
+        <div class="col-lg-6 order-lg-2" data-reveal="right">
+          <span class="eyebrow">Transparent machine learning</span>
+          <h2 class="block-title text-start">Four models, tested openly</h2>
+          <p class="home-copy">We don't assume the best model; we measure it. Linear Regression, a Decision Tree, a Random Forest and Gradient Boosting are trained on the same data and scored on the same held-out test set. Every metric is published on the Dashboard.</p>
+          <a class="btn btn-quiet" href="dashboard.html#modelSection">See all the metrics</a>
+        </div>
+        <div class="col-lg-6 order-lg-1" data-reveal="left">
+          <div class="panel model-bars" id="modelBars">
+            <h3 class="model-bars-title">R² score on the test set <span>higher is better</span></h3>
+            <div id="modelBarsBody"><p class="text-secondary mb-0">Loading model results…</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SDG ============ -->
+    <section class="container home-block" id="sdg">
+      <div class="sdg-card panel" data-reveal="zoom">
+        <div class="sdg-badge" aria-hidden="true"><span>11</span><small>Sustainable cities</small></div>
+        <div>
+          <span class="eyebrow">Why it matters</span>
+          <h2 class="sdg-title">Built for UN Sustainable Development Goal 11</h2>
+          <p class="home-copy mb-0">Target 11.6 asks cities to reduce their environmental impact, with air quality as a key indicator. When people and planners can see what's coming, not just what's happening now, they can act earlier: plan outdoor activities, protect vulnerable groups and track progress over time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="container home-block" id="ask">
+      <div class="cta-band" data-reveal="up">
+        <h2 class="cta-title">Have a question about the air?</h2>
+        <p class="home-copy">Ask AeroBot, the AeroCast assistant. It explains AQI levels, pollutants and precautions in plain language.</p>
+        <div class="cta-chips">
+          <a class="chip" href="assistant.html?ask=What%20does%20AQI%20150%20mean%3F">What does AQI 150 mean?</a>
+          <a class="chip" href="assistant.html?ask=What%20is%20PM2.5%3F">What is PM2.5?</a>
+          <a class="chip" href="assistant.html?ask=Should%20I%20wear%20a%20mask%3F">Should I wear a mask?</a>
+          <a class="chip" href="assistant.html?ask=What%20causes%20poor%20air%20quality%3F">What causes poor air quality?</a>
+        </div>
+        <a class="btn btn-primary btn-lg" href="assistant.html">Chat with AeroBot</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/places.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/league.js"></script>
+</body>
+</html>

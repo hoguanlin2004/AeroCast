@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predict AQI | AeroCast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/app.css" rel="stylesheet">
+</head>
+<body data-page="predict">
+  <div id="site-header"></div>
+
+  <main class="container section">
+    <span class="eyebrow">What-if simulator</span>
+    <h1 class="page-title">Predict AQI</h1>
+    <p class="page-lead">Move the sliders and watch the machine learning models respond instantly. Try a scenario, see which pollutant drives the result, and compare all four models.</p>
+    <div class="prism-line" aria-hidden="true"></div>
+
+    <div class="row gy-5 gx-lg-5">
+      <div class="col-lg-7">
+        <div class="panel">
+          <h2 class="sim-label">Start from a scenario</h2>
+          <div class="scenarios" id="scenarios" role="group" aria-label="Scenarios"></div>
+
+          <form id="predictForm" novalidate>
+            <div id="groups"></div>
+
+            <div class="form-actions">
+              <div class="model-pick">
+                <label class="form-label mb-1" for="modelSelect">Model</label>
+                <select class="form-select" id="modelSelect" name="model">
+                  <option value="best" selected>Best model (recommended)</option>
+                  <option value="gb">Gradient Boosting</option>
+                  <option value="rf">Random Forest</option>
+                  <option value="dt">Decision Tree</option>
+                  <option value="lr">Linear Regression</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="predictBtn" type="submit">Record this prediction</button>
+              <button class="btn btn-quiet" id="resetBtn" type="button">Reset</button>
+            </div>
+            <p class="sim-note">Results update live as you move the sliders. <strong>Record this prediction</strong> saves the readings and results on the server, with no personal details. The training data's AQI values were capped at 168.5, so the models can't predict much above that level.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="result-wrap" id="resultPanel" aria-live="polite">
+          <div class="result sim-result" id="simResult">
+            <div class="sim-head">
+              <h2>Predicted AQI</h2>
+              <span class="live-badge" id="liveBadge"><span aria-hidden="true"></span>Live</span>
+            </div>
+            <div class="result-reading">
+              <div class="result-number" id="simNumber">--</div>
+              <div class="result-band" id="simBand"><span class="dot"></span><span>Move a slider</span></div>
+            </div>
+            <p class="via" id="simVia">&nbsp;</p>
+            <div id="simRibbon"></div>
+
+            <h3>All four models</h3>
+            <div class="sim-models" id="simModels"></div>
+
+            <h3>What's driving this</h3>
+            <p class="sim-explain-note">How much each reading raises (red) or lowers (green) the AQI compared with a clean, breezy day.</p>
+            <div class="sim-drivers" id="simDrivers"></div>
+
+            <dl class="guidance mt-4" id="simGuidance"></dl>
+            <p class="fineprint">A prediction from the values entered, not a measurement. For the current reading in a city, use Live air quality.</p>
+            <p class="sim-status" id="simStatus" role="status"></p>
+            <button class="btn btn-quiet btn-sm mt-2" id="simAsk" type="button">Ask AeroBot about this result</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/aqi.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/chat-widget.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/predict.js"></script>
+</body>
+</html>

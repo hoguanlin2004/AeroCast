@@ -1,0 +1,42 @@
+{
+  "model": "rf",
+  "model_label": "Random Forest",
+  "strategy": "grid",
+  "params": {
+    "max_depth": 20,
+    "max_features": 0.5,
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "cv": {
+    "rmse_mean": 10.663355906357392,
+    "rmse_std": 0.01874000517462877,
+    "mae_mean": 5.945470806919842,
+    "mae_std": 0.024623983124811524,
+    "r2_mean": 0.9384232950659637,
+    "r2_std": 0.0004076620768828475,
+    "category_acc_mean": 0.9319452001727655,
+    "category_acc_std": 0.0008852013467552718,
+    "fit_time_mean": 21.603171348571777
+  },
+  "test": {
+    "mae": 5.918993607851278,
+    "mse": 112.77484180781073,
+    "rmse": 10.619549981416855,
+    "r2": 0.939185973730108,
+    "within10": 0.7805495300072307,
+    "within20": 0.9183086285852012,
+    "category_acc": 0.9320920703784045
+  },
+  "train_r2": 0.9828975174623675,
+  "fit_time_s": 28.32,
+  "predict_time_s": 0.517,
+  "model_size_mb": 1206.41,
+  "eval_wall_time_s": 142.2,
+  "candidates": 24,
+  "failed": 0,
+  "search_time_s": 1046.8,
+  "search_best_rmse": 10.710635342732644,
+  "search_rows": 265536,
+  "search_folds": 3
+}

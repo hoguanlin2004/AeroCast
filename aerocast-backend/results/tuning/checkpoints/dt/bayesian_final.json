@@ -1,0 +1,40 @@
+{
+  "model": "dt",
+  "model_label": "Decision Tree",
+  "strategy": "bayesian",
+  "params": {
+    "max_depth": 15,
+    "min_samples_leaf": 56
+  },
+  "cv": {
+    "rmse_mean": 12.033542824765513,
+    "rmse_std": 0.07212926093939513,
+    "mae_mean": 6.596561076282377,
+    "mae_std": 0.045223861670339566,
+    "r2_mean": 0.921580512328763,
+    "r2_std": 0.0009497980931082149,
+    "category_acc_mean": 0.9217206021839923,
+    "category_acc_std": 0.0012993264497225543,
+    "fit_time_mean": 3.1638638496398928
+  },
+  "test": {
+    "mae": 6.541001843993528,
+    "mse": 142.67563300810792,
+    "rmse": 11.944690578165176,
+    "r2": 0.9230619209502842,
+    "within10": 0.7632712701855869,
+    "within20": 0.903591226801639,
+    "category_acc": 0.9222402988671969
+  },
+  "train_r2": 0.9342079949699115,
+  "fit_time_s": 3.89,
+  "predict_time_s": 0.012,
+  "model_size_mb": 0.37,
+  "eval_wall_time_s": 10.8,
+  "candidates": 20,
+  "failed": 0,
+  "search_time_s": 60.5,
+  "search_best_rmse": 12.117793740699307,
+  "search_rows": 265536,
+  "search_folds": 3
+}
